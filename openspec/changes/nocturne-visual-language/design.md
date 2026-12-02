@@ -100,6 +100,8 @@ La variante se marca implementada y se agrega a la familia. El look fino se comp
   thumbnail de Mathematical Forms.
 - **Fase 8 — arcs (implementada)**: anillos finos cortados por una fase
   espiral, en dos escalas; composición tomada del thumbnail temporal.
+- **Fase 9 — nebula (implementada)**: gas fbm en dos octavas, domain warping,
+  filamentos y estrellas; composición tomada del thumbnail de Fluid Fields.
 
 Las variantes futuras se declaran en `families.js` con `implemented:false` para que la UI las muestre deshabilitadas y el sampler no las elija.
 

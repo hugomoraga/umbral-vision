@@ -10,6 +10,7 @@ import { createLightningGeometry } from '../src/engine/math/lightningGeometry.js
 import { BIOWEB_FRAG } from '../src/engine/shaders/bioweb.js';
 import { BURST_FRAG } from '../src/engine/shaders/burst.js';
 import { ARCS_FRAG } from '../src/engine/shaders/arcs.js';
+import { NEBULA_FRAG } from '../src/engine/shaders/nebula.js';
 import { LIGHTNING_FRAG, LIGHTNING_VERT } from '../src/engine/shaders/lightning.js';
 
 function signature(data) {
@@ -77,6 +78,13 @@ describe('GPU variant coverage', () => {
     expect(scene.variant).toBe('lineLattice');
     expect(scene.effect).toBe('lineLattice');
     expect(validateSample(scene), 'kineticGeometry/lineLattice').toEqual([]);
+  });
+
+  it('el sampler puede generar nebula', () => {
+    const scene = sampleScene({ familyId: 'fluidFields', variantId: 'nebula', seed: 47 });
+    expect(scene.variant).toBe('nebula');
+    expect(scene.effect).toBe('nebula');
+    expect(validateSample(scene), 'fluidFields/nebula').toEqual([]);
   });
 
   it('el sampler puede generar arcs', () => {
@@ -235,5 +243,15 @@ describe('Arcs shader', () => {
     expect(ARCS_FRAG).toContain('arcs');
     expect(ARCS_FRAG).toContain('uTwist');
     expect(ARCS_FRAG).toContain('phase2');
+  });
+});
+
+
+describe('Nebula shader', () => {
+  it('usa gas fbm, warp, filamentos y estrellas', () => {
+    expect(NEBULA_FRAG).toContain('fbm3');
+    expect(NEBULA_FRAG).toContain('filaments');
+    expect(NEBULA_FRAG).toContain('stars');
+    expect(NEBULA_FRAG).toContain('uWarp');
   });
 });

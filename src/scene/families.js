@@ -15,6 +15,7 @@ export const EFFECT_AUDIT = Object.freeze({
   bioweb: { decision: 'keep', family: 'organicStructures', variant: 'bioweb', classic: false, reason: 'Red celular Voronoi con filamentos finos.' },
   burst: { decision: 'keep', family: 'kineticGeometry', variant: 'burst', classic: false, reason: 'Estallido radial de partículas y rayos.' },
   arcs: { decision: 'keep', family: 'kineticGeometry', variant: 'arcs', classic: false, reason: 'Arcos espirales concéntricos.' },
+  nebula: { decision: 'keep', family: 'fluidFields', variant: 'nebula', classic: false, reason: 'Nebulosa difusa de gas y partículas.' },
   organicStructures: { decision: 'keep', family: 'organicStructures', variant: 'knot', classic: false, reason: 'Mesh 3D con Fresnel y silueta propia.' },
   mathematicalForms: { decision: 'keep', family: 'mathematicalForms', variant: 'mandelbulb', classic: false, reason: 'Raymarch + SDF con alto techo visual.' },
   temporalVeil: { decision: 'refactor', family: 'temporalSystems', variant: 'veil', classic: false, reason: 'Base del feedback global y de la familia temporal.' },
@@ -53,7 +54,8 @@ export const FAMILIES = Object.freeze({
       ribbon: variant('Cinta', 'fluidFields', { topology: 'twisted-ribbon', folds: 2 }, true),
       smoke: variant('Humo', 'fluidFields', { topology: 'volume', folds: 5 }, true),
       swarm: variant('Enjambre', 'fluidFields', { topology: 'free-swarm', folds: 0 }, true),
-      vortex: variant('Vórtice', 'fluidFields', { topology: 'spiral-disk', folds: 2 }, true)
+      vortex: variant('Vórtice', 'fluidFields', { topology: 'spiral-disk', folds: 2 }, true),
+      nebula: variant('Nebulosa', 'nebula', { topology: 'volumetric-cloud', folds: 0 }, true)
     }
   },
   organicStructures: {
@@ -171,7 +173,7 @@ export const FAMILY_LIST = Object.freeze(Object.keys(FAMILIES));
  * para compatibilidad de presets, URLs y código.
  */
 export const NOCTURNE_VARIANTS = Object.freeze({
-  fluidFields: Object.freeze(['membrane', 'torus', 'ribbon', 'smoke', 'swarm', 'vortex']),
+  fluidFields: Object.freeze(['membrane', 'torus', 'ribbon', 'smoke', 'swarm', 'vortex', 'nebula']),
   organicStructures: Object.freeze(['knot', 'cell', 'coral', 'biomech', 'bioweb']),
   mathematicalForms: Object.freeze(['mandelbulb', 'knot', 'lattice', 'orb']),
   temporalSystems: Object.freeze(['veil', 'echo', 'smear', 'tunnel', 'datamosh']),

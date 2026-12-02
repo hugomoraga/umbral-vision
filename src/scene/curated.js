@@ -30,6 +30,10 @@ export const CURATED_NOCTURNE_SCENES = Object.freeze([
     turbulence: 0.35, hue: 0.55, saturation: 0.7, glow: 0.75,
     particleSize: 0.55, bloom: 0.85, exposure: 0.95, audio: 1
   }),
+  curated('nebula', 'Nebulosa Nocturne', 'nebula', 'nebula', 14, {
+    density: 0.55, scale: 1.4, warp: 0.5, speed: 0.6, hue: 0.6,
+    saturation: 0.75, glow: 1.2, bloom: 0.95, exposure: 1, audio: 1
+  }),
   curated('lattice', 'Retícula Nocturne', 'lineLattice', 'lineLattice', 3, {
     pattern: 1, layers: 4, points: 6, density: 0.92, speed: 0.8,
     complexity: 0.45, lineWidth: 1.35, hue: 0.58, saturation: 0.55,

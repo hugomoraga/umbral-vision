@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   doble, filamentos, máscara orgánica y respuesta al audio.
 - **Roadmap Nocturne completo**: `vortex`, `lineLattice`, `lightning`, `datamosh`
   y `bioweb` implementadas.
-- **Pack curado Nocturne (Fase 6)**: doce escenas listas para preset y catálogo
+- **Pack curado Nocturne (Fase 6)**: trece escenas listas para preset y catálogo
   de UI filtrado a las familias/variantes Nocturne. Los efectos p5 viejos
   siguen en código y accesibles por URL, pero no se muestran en el instrumento.
 - **Limpieza de presets viejos**: al primer arranque del pack, los presets fuera
@@ -41,6 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   preset curado y thumbnail real.
 - **Arcs (Fase 8)**: efecto GPU `arcs` de Kinetic Geometry con arcos espirales
   en dos escalas, torsión y audio. Incluye preset curado y thumbnail real.
+- **Nebula (Fase 9)**: efecto GPU `nebula` de Fluid Fields con gas fbm,
+  filamentos y estrellas. Incluye preset curado y thumbnail real.
 - **Thumbnails automáticos del historial**: captura del canvas visible
   (JPEG 160×100), asociación a la entrada y persistencia en IndexedDB.
 - **Hidratación al recargar**: los thumbnails persistidos se recuperan de forma
@@ -67,7 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   validación, fingerprint determinista y codificación compacta para URLs.
 - **Catálogo de familias y auditoría** (`src/scene/families.js`): 7 familias +
   Clásicos, variantes estructurales y decisión `keep`/`merge`/`refactor`/`retire`
-  para los 24 efectos existentes.
+  para los 25 efectos existentes.
 - **Sampler, mutación y cruce** (`src/scene/sampler.js`) con restricciones por
   familia, PRNG determinista y linaje (`origin`/`parentId`).
 - **Playlist híbrida** (`src/scene/playlist.js`): modos curado/generativo/híbrido,

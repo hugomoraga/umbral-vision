@@ -67,7 +67,7 @@ import { initOnboarding } from './onboarding.js';
 import { createIcon } from './icons.js';
 
 const ORDER = [
-  'fluidFields', 'organicStructures', 'mathematicalForms', 'temporalVeil',
+  'fluidFields', 'nebula', 'organicStructures', 'mathematicalForms', 'temporalVeil',
   'tunnel', 'spiral', 'mandala', 'lineLattice', 'burst', 'arcs', 'particles', 'waves', 'fractal', 'lightning',
   'matrix', 'glitch', 'melt', 'fractalGlitch', 'waveGlitch',
   'sacredGeometry', 'biomech', 'bioweb', 'dune', 'yinYang'
@@ -75,6 +75,7 @@ const ORDER = [
 
 const SHORT_LABELS = {
   fluidFields: 'Fluid',
+  nebula: 'Nebulosa',
   organicStructures: 'Organic',
   mathematicalForms: 'Fractal',
   temporalVeil: 'Temporal',
@@ -102,6 +103,7 @@ const SHORT_LABELS = {
 
 const META = {
   fluidFields: ['Fluid Fields', 'Tejido de partículas sobre una membrana viva.', 'Fluid Fields'],
+  nebula: ['Nebulosa', 'Nube difusa de gas y partículas.', 'Fluid Fields'],
   organicStructures: ['Organic Structures', 'Membranas topológicas translúcidas.', 'Organic Structures'],
   mathematicalForms: ['Mathematical Forms', 'Fractal volumétrico raymarched.', 'Mathematical Forms'],
   temporalVeil: ['Temporal Veil', 'Estelas que evolucionan desde su memoria.', 'Temporal Systems'],
@@ -132,7 +134,7 @@ const MODE_KEY = 'umbral-vision:playback-mode';
 const TRANSITION_KEY = 'umbral-vision:transition-type';
 const STYLE_KEY = 'umbral-vision:visual-style';
 const NOCTURNE_PACK_KEY = 'umbral-vision:nocturne-pack';
-const NOCTURNE_PACK_VERSION = '3';
+const NOCTURNE_PACK_VERSION = '4';
 
 function buildRegistry() {
   const previews = {};

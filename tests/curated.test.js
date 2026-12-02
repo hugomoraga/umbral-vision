@@ -5,8 +5,8 @@ import { NOCTURNE_CATALOG, listNocturneFamilies } from '../src/scene/families.js
 
 describe('curated Nocturne pack', () => {
   it('tiene escenas únicas y todas en Nocturne', () => {
-    expect(CURATED_NOCTURNE_SCENES).toHaveLength(12);
-    expect(new Set(CURATED_NOCTURNE_IDS).size).toBe(12);
+    expect(CURATED_NOCTURNE_SCENES).toHaveLength(13);
+    expect(new Set(CURATED_NOCTURNE_IDS).size).toBe(13);
     for (const scene of CURATED_NOCTURNE_SCENES) {
       expect(scene.palette.mode).toBe('nocturne');
       expect(scene.post.duotone).toBe(1);

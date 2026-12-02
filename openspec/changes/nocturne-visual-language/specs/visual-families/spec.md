@@ -85,6 +85,17 @@ respuesta al audio.
 - **THEN** el motor dibuja arcos espirales concéntricos y el sampler puede
   generar escenas con esa variante
 
+### Requirement: Variante nebula
+
+Fluid Fields SHALL incluir una variante `nebula` implementada como efecto GPU
+de nebulosa. MUST combinar gas fbm, filamentos y partículas/estrellas.
+
+#### Scenario: Generar nebula
+
+- **WHEN** se genera o selecciona `fluidFields/nebula`
+- **THEN** el motor dibuja una nube difusa con estrellas y el sampler puede
+  generar escenas con esa variante
+
 ### Requirement: Catálogo y pack curado Nocturne
 
 La UI SHALL exponer sólo el catálogo Nocturne (familias y variantes del lenguaje

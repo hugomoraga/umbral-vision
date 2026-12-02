@@ -3,7 +3,8 @@
 Estado: **Slices 1–7 + studio UI + motor de audio con kick/tempo (v0.9)**.
 Cuatro familias GPU (**Fluid Fields**, **Organic Structures**, **Mathematical Forms**,
 **Temporal Systems**) más **Line Lattice**, **Burst** y **Arcs** en Kinetic
-Geometry, **Lightning** en Fractal Growth y **Bioweb** en Organic Structures. Los 15 efectos p5 siguen
+Geometry, **Lightning** en Fractal Growth, **Bioweb** en Organic Structures y
+**Nebula** en Fluid Fields. Los 15 efectos p5 siguen
 funcionando sin cambios.
 
 ![Studio](media/studio.png)
@@ -55,6 +56,7 @@ src/engine/
     Bioweb.js              red celular Voronoi con filamentos
     Burst.js               estallido radial de partículas y rayos
     Arcs.js                arcos espirales concéntricos
+    Nebula.js              nebulosa de gas y partículas
   shaders/
     organic.js             vertex displacement + Fresnel/venas
     mathematical.js        SDF + ray marching
@@ -64,6 +66,7 @@ src/engine/
     bioweb.js              Voronoi doble + máscara orgánica
     burst.js               rayos radiales + anillo + partículas
     arcs.js                arcos espirales en dos escalas
+    nebula.js              gas fbm + filamentos + estrellas
   math/
     mat4.js                perspective/lookAt/multiply
     organicGeometry.js     torus knot procedural (testeable)
@@ -162,6 +165,7 @@ El mismo efecto con `hue: 0.035`, `seed: 47`:
 | `bioweb` | Organic Structures | Voronoi doble, filamentos, máscara orgánica |
 | `burst` | Kinetic Geometry | rayos radiales, anillo y partículas polares |
 | `arcs` | Kinetic Geometry | arcos espirales en dos escalas |
+| `nebula` | Fluid Fields | gas fbm, filamentos y estrellas |
 
 ### Organic Structures
 
@@ -329,7 +333,7 @@ la instancia. Catálogo en `src/scene/families.js`.
 
 | Familia | Variantes |
 |---|---|
-| Fluid Fields | `membrane`, `torus`, `ribbon`, `smoke`, `swarm`, `vortex` |
+| Fluid Fields | `membrane`, `torus`, `ribbon`, `smoke`, `swarm`, `vortex`, `nebula` |
 | Organic Structures | `knot`, `cell`, `coral`, `biomech`, `bioweb` |
 | Mathematical Forms | `mandelbulb`, `knot`, `lattice`, `orb` |
 | Temporal Systems | `veil`, `echo`, `smear`, `tunnel`, `datamosh` |
@@ -413,6 +417,12 @@ huecos negros. Los bordes de celda se dibujan con `F2 - F1` y un halo
 exponencial; los filamentos suman ruido de alta frecuencia. El audio expande la
 red, mueve el warp y pulsa el glow.
 
+### Nebula (Fase 9)
+
+`nebula` nace del thumbnail difuso de Fluid Fields. Es un fullscreen shader en
+Fluid Fields: gas fbm en dos octavas, domain warping, filamentos, núcleo y
+estrellas. El audio respira la escala, mueve el warp y pulsa el glow.
+
 ### Arcs (Fase 8)
 
 `arcs` nace del thumbnail temporal de arcos. Es un fullscreen shader en Kinetic
@@ -435,6 +445,7 @@ perder el centro; el audio abre la estructura y pulsa el glow.
 - Fase 6 (implementada): pack curado Nocturne.
 - Fase 7 (implementada): `burst`, estallido radial inspirado en el thumbnail.
 - Fase 8 (implementada): `arcs`, arcos espirales inspirados en el thumbnail.
+- Fase 9 (implementada): `nebula`, nebulosa difusa inspirada en el thumbnail.
 
 ### Catálogo Nocturne y pack curado (Fase 6)
 

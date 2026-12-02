@@ -39,6 +39,9 @@ Para acercarnos hay que agregar una capa de estilo global (duotono Nocturne + po
 - **Fase 8 — Arcs**
   - Efecto GPU `arcs` de Kinetic Geometry: arcos espirales en dos escalas.
   - Preset curado y thumbnail real.
+- **Fase 9 — Nebula**
+  - Efecto GPU `nebula` de Fluid Fields: gas fbm, filamentos y estrellas.
+  - Preset curado y thumbnail real.
 - **No BREAKING**: escenas y presets sin estilo siguen en `Natural`.
 
 ## Capabilities
@@ -67,6 +70,8 @@ Para acercarnos hay que agregar una capa de estilo global (duotono Nocturne + po
   `bioweb`.
 - `src/engine/effects/Burst.js`, `src/engine/shaders/burst.js`: efecto `burst`.
 - `src/engine/effects/Arcs.js`, `src/engine/shaders/arcs.js`: efecto `arcs`.
+- `src/engine/effects/Nebula.js`, `src/engine/shaders/nebula.js`: efecto
+  `nebula`.
 - `src/scene/families.js`: variantes `vortex`, `lineLattice`, `lightning`,
   `datamosh`, `bioweb` y catálogo `NOCTURNE_CATALOG`.
 - `src/scene/curated.js`: pack curado de diez escenas Nocturne.

@@ -14,6 +14,7 @@ import { Lightning, LIGHTNING_SCHEMA } from './effects/Lightning.js';
 import { Bioweb, BIOWEB_SCHEMA } from './effects/Bioweb.js';
 import { Burst, BURST_SCHEMA } from './effects/Burst.js';
 import { Arcs, ARCS_SCHEMA } from './effects/Arcs.js';
+import { Nebula, NEBULA_SCHEMA } from './effects/Nebula.js';
 
 /**
  * Preview 2D aproximada para thumbnails de la UI (no usa WebGL).
@@ -351,6 +352,14 @@ export const ENGINE_EFFECTS = {
     create: (renderer, params) => new Arcs(renderer, params),
     preview: drawTemporalPreview,
     thumbnail: './assets/thumbs/arcs.jpg'
+  },
+  nebula: {
+    label: 'Nebula',
+    family: 'fluid',
+    schema: NEBULA_SCHEMA,
+    create: (renderer, params) => new Nebula(renderer, params),
+    preview: drawFluidPreview,
+    thumbnail: './assets/thumbs/nebula.jpg'
   }
 };
 

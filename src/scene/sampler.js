@@ -29,7 +29,7 @@ const PALETTES = [
 
 export const SAMPLER_SPECS = Object.freeze({
   fluidFields: {
-    variants: ['membrane', 'torus', 'ribbon', 'smoke', 'swarm', 'vortex'],
+    variants: ['membrane', 'torus', 'ribbon', 'smoke', 'swarm', 'vortex', 'nebula'],
     params: {
       density: { min: 0.55, max: 1, default: 0.9, sigma: 0.09 },
       speed: { min: 0.6, max: 1.8, default: 1, sigma: 0.16 },
@@ -40,6 +40,8 @@ export const SAMPLER_SPECS = Object.freeze({
       saturation: { min: 0.45, max: 1, default: 0.9, sigma: 0.1 },
       glow: { min: 0.4, max: 2, default: 0.68, sigma: 0.22 },
       particleSize: { min: 0.7, max: 1.8, default: 1, sigma: 0.18 },
+      scale: { min: 0.5, max: 3.5, default: 1.4, sigma: 0.4 },
+      warp: { min: 0, max: 1.4, default: 0.5, sigma: 0.18 },
       bloom: { min: 0.3, max: 1.8, default: 0.85, sigma: 0.22 },
       exposure: { min: 0.6, max: 1.5, default: 0.98, sigma: 0.16 },
       audio: { min: 0.6, max: 1, default: 1, sigma: 0.08 }
