@@ -31,3 +31,4 @@
 - [x] 5.3 `datamosh`: desplazamiento de bloques sobre feedback.
 - [x] 5.4 `bioweb`: red celular/Voronoi con filamentos.
 - [x] 5.5 Pack curado Nocturne con presets de todas las variantes; catálogo de UI filtrado y presets viejos archivados.
+- [x] 5.6 `burst`: estallido radial inspirado en el thumbnail de Mathematical Forms.

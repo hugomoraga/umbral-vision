@@ -61,6 +61,18 @@ bordes luminosos y filamentos, con una máscara orgánica que abra huecos negros
 - **THEN** el motor muestra una red de células y filamentos y el sampler puede
   generar escenas con esa variante
 
+### Requirement: Variante burst
+
+Kinetic Geometry SHALL incluir una variante `burst` implementada como efecto
+GPU de estallido radial. MUST combinar rayos, anillo y partículas polares con
+respuesta al audio.
+
+#### Scenario: Generar burst
+
+- **WHEN** se genera o selecciona `kineticGeometry/burst`
+- **THEN** el motor dibuja un estallido radial con núcleo brillante y el sampler
+  puede generar escenas con esa variante
+
 ### Requirement: Catálogo y pack curado Nocturne
 
 La UI SHALL exponer sólo el catálogo Nocturne (familias y variantes del lenguaje

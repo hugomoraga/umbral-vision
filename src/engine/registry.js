@@ -12,6 +12,7 @@ import { TemporalVeil, TEMPORAL_SCHEMA } from './effects/TemporalVeil.js';
 import { LineLattice, LINE_LATTICE_SCHEMA } from './effects/LineLattice.js';
 import { Lightning, LIGHTNING_SCHEMA } from './effects/Lightning.js';
 import { Bioweb, BIOWEB_SCHEMA } from './effects/Bioweb.js';
+import { Burst, BURST_SCHEMA } from './effects/Burst.js';
 
 /**
  * Preview 2D aproximada para thumbnails de la UI (no usa WebGL).
@@ -333,6 +334,14 @@ export const ENGINE_EFFECTS = {
     create: (renderer, params) => new Bioweb(renderer, params),
     preview: drawBiowebPreview,
     thumbnail: './assets/thumbs/bioweb.jpg'
+  },
+  burst: {
+    label: 'Burst',
+    family: 'kinetic',
+    schema: BURST_SCHEMA,
+    create: (renderer, params) => new Burst(renderer, params),
+    preview: drawMathPreview,
+    thumbnail: './assets/thumbs/burst.jpg'
   }
 };
 

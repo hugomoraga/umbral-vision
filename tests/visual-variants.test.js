@@ -8,6 +8,7 @@ import { LATTICE_FRAG, LATTICE_VERT } from '../src/engine/shaders/lattice.js';
 import { createLatticeGeometry, LATTICE_PATTERNS } from '../src/engine/math/latticeGeometry.js';
 import { createLightningGeometry } from '../src/engine/math/lightningGeometry.js';
 import { BIOWEB_FRAG } from '../src/engine/shaders/bioweb.js';
+import { BURST_FRAG } from '../src/engine/shaders/burst.js';
 import { LIGHTNING_FRAG, LIGHTNING_VERT } from '../src/engine/shaders/lightning.js';
 
 function signature(data) {
@@ -75,6 +76,13 @@ describe('GPU variant coverage', () => {
     expect(scene.variant).toBe('lineLattice');
     expect(scene.effect).toBe('lineLattice');
     expect(validateSample(scene), 'kineticGeometry/lineLattice').toEqual([]);
+  });
+
+  it('el sampler puede generar burst', () => {
+    const scene = sampleScene({ familyId: 'kineticGeometry', variantId: 'burst', seed: 41 });
+    expect(scene.variant).toBe('burst');
+    expect(scene.effect).toBe('burst');
+    expect(validateSample(scene), 'kineticGeometry/burst').toEqual([]);
   });
 
   it('el sampler puede generar lightning', () => {
@@ -198,5 +206,16 @@ describe('Bioweb shader', () => {
     expect(BIOWEB_FRAG).toContain('filaments');
     expect(BIOWEB_FRAG).toContain('uFilament');
     expect(BIOWEB_FRAG).toContain('fbm3');
+  });
+});
+
+
+describe('Burst shader', () => {
+  it('usa rayos radiales, anillo y partículas', () => {
+    expect(BURST_FRAG).toContain('rays');
+    expect(BURST_FRAG).toContain('ring');
+    expect(BURST_FRAG).toContain('dots');
+    expect(BURST_FRAG).toContain('uDensity');
+    expect(BURST_FRAG).toContain('uSpread');
   });
 });
