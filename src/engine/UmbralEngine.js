@@ -182,7 +182,11 @@ export function createEngine(options = {}) {
 
     const sceneFrom = outgoing ? outgoing.getSceneTarget() : null;
     const sceneTo = effect.getSceneTarget();
-    const basePost = effect.getPostParams();
+    // El post de la escena sólo pisa al del efecto cuando hay un estilo
+    // explícito (Nocturne). En Natural se conserva el look propio del efecto.
+    const sceneStyle = currentScene?.palette?.mode;
+    const scenePost = sceneStyle && sceneStyle !== 'procedural' ? currentScene.post : null;
+    const basePost = { ...effect.getPostParams(), ...(scenePost || {}) };
     const audioAmount = audio.enabled ? (effect.params?.audio ?? 1) : 0;
     const audioMap = getAudioMap();
     const volumeExposure = Number(audioMap.volume?.exposure ?? 0.2);

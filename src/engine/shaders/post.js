@@ -178,6 +178,10 @@ uniform float uExposure;
 uniform float uVignette;
 uniform float uGrain;
 uniform float uAberration;
+uniform float uDuotone;
+uniform vec3 uDuotoneShadow;
+uniform vec3 uDuotoneMid;
+uniform vec3 uDuotoneHighlight;
 uniform float uTime;
 uniform vec2 uResolution;
 out vec4 outColor;
@@ -204,6 +208,16 @@ void main() {
   col *= uExposure;
   col = acesFilm(col);
   col = pow(max(col, vec3(0.0)), vec3(1.0 / 2.2));
+
+  // Nocturne: ramp duotono de tres paradas sobre la luminancia final.
+  if (uDuotone > 0.0001) {
+    float lum = clamp(dot(col, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0);
+    lum = pow(lum, 1.22);
+    lum = smoothstep(0.03, 0.97, lum);
+    vec3 ramp = mix(uDuotoneShadow, uDuotoneMid, smoothstep(0.0, 0.5, lum));
+    ramp = mix(ramp, uDuotoneHighlight, smoothstep(0.5, 1.0, lum));
+    col = mix(col, ramp, uDuotone);
+  }
 
   float vig = smoothstep(1.05, 0.25, length(dir) * 1.35);
   col *= mix(1.0, vig, uVignette);

@@ -25,7 +25,11 @@ export const DEFAULT_POST = Object.freeze({
   grain: 0.028,
   aberration: 0.014,
   feedback: 0.25,
-  feedbackDecay: 0.92
+  feedbackDecay: 0.92,
+  duotone: 0,
+  duotoneShadow: [0.012, 0.010, 0.028],
+  duotoneMid: [0.32, 0.20, 0.62],
+  duotoneHighlight: [0.95, 0.93, 1.0]
 });
 
 export const DEFAULT_DRIFT = Object.freeze({
@@ -84,6 +88,11 @@ function normalizePalette(palette) {
   };
 }
 
+function normalizeColor(value, fallback) {
+  if (!Array.isArray(value) || value.length !== 3) return fallback.slice();
+  return value.map((channel, index) => clamp(finite(channel, fallback[index]), 0, 1));
+}
+
 function normalizePost(post) {
   const input = isPlainObject(post) ? post : {};
   const out = { ...DEFAULT_POST, ...input };
@@ -94,6 +103,10 @@ function normalizePost(post) {
   out.aberration = clamp(finite(out.aberration, DEFAULT_POST.aberration), 0, 0.1);
   out.feedback = clamp(finite(out.feedback, DEFAULT_POST.feedback), 0, 1);
   out.feedbackDecay = clamp(finite(out.feedbackDecay, DEFAULT_POST.feedbackDecay), 0.5, 0.999);
+  out.duotone = clamp(finite(out.duotone, DEFAULT_POST.duotone), 0, 1);
+  out.duotoneShadow = normalizeColor(out.duotoneShadow, DEFAULT_POST.duotoneShadow);
+  out.duotoneMid = normalizeColor(out.duotoneMid, DEFAULT_POST.duotoneMid);
+  out.duotoneHighlight = normalizeColor(out.duotoneHighlight, DEFAULT_POST.duotoneHighlight);
   return out;
 }
 

@@ -47,7 +47,8 @@ export const FAMILIES = Object.freeze({
       torus: variant('Toro', 'fluidFields', { topology: 'torus', folds: 0 }, true),
       ribbon: variant('Cinta', 'fluidFields', { topology: 'twisted-ribbon', folds: 2 }, true),
       smoke: variant('Humo', 'fluidFields', { topology: 'volume', folds: 5 }, true),
-      swarm: variant('Enjambre', 'fluidFields', { topology: 'free-swarm', folds: 0 }, true)
+      swarm: variant('Enjambre', 'fluidFields', { topology: 'free-swarm', folds: 0 }, true),
+      vortex: variant('Vórtice', 'fluidFields', { topology: 'spiral-disk', folds: 2 }, true)
     }
   },
   organicStructures: {
@@ -61,7 +62,8 @@ export const FAMILIES = Object.freeze({
       knot: variant('Nudo', 'organicStructures', { topology: 'torus-knot', shell: 'translucent' }, true),
       cell: variant('Célula', 'organicStructures', { topology: 'cell', shell: 'membrane' }, true),
       coral: variant('Coral', 'organicStructures', { topology: 'coral', shell: 'branched' }, true),
-      biomech: variant('Biomech', 'organicStructures', { topology: 'biomech', shell: 'segmented' }, true)
+      biomech: variant('Biomech', 'organicStructures', { topology: 'biomech', shell: 'segmented' }, true),
+      bioweb: variant('Bioweb', 'organicStructures', { topology: 'cellular-web', shell: 'filaments' })
     }
   },
   mathematicalForms: {
@@ -89,7 +91,8 @@ export const FAMILIES = Object.freeze({
       veil: variant('Velo', 'temporalVeil', { feedback: 'warp', emitters: 'filaments' }, true),
       echo: variant('Eco', 'temporalVeil', { feedback: 'echo', emitters: 'rings' }, true),
       smear: variant('Smear', 'temporalVeil', { feedback: 'directional', emitters: 'streaks' }, true),
-      tunnel: variant('Túnel temporal', 'temporalVeil', { feedback: 'zoom', emitters: 'tunnel' }, true)
+      tunnel: variant('Túnel temporal', 'temporalVeil', { feedback: 'zoom', emitters: 'tunnel' }, true),
+      datamosh: variant('Datamosh', 'temporalVeil', { feedback: 'blocks', emitters: 'glitch' })
     }
   },
   kineticGeometry: {
@@ -104,7 +107,8 @@ export const FAMILIES = Object.freeze({
       spiral: variant('Espiral', 'spiral', { symmetry: 'spiral', motif: 'dots' }, true),
       mandala: variant('Mándala', 'mandala', { symmetry: 'radial', motif: 'petals' }, true),
       sacred: variant('Sagrada', 'sacredGeometry', { symmetry: 'radial', motif: 'polygons' }, true),
-      flower: variant('Flor', 'mandala', { symmetry: 'radial', motif: 'flower' }, true)
+      flower: variant('Flor', 'mandala', { symmetry: 'radial', motif: 'flower' }, true),
+      lineLattice: variant('Retícula de líneas', 'mandala', { symmetry: 'radial', motif: 'line-lattice' })
     }
   },
   wavesAndFields: {
@@ -132,7 +136,8 @@ export const FAMILIES = Object.freeze({
       tree: variant('Árbol', 'fractal', { growth: 'recursive-tree', motif: 'branches' }, true),
       glitch: variant('Árbol Glitch', 'fractalGlitch', { growth: 'recursive-tree', motif: 'glitch' }, true),
       coral: variant('Coral', 'biomech', { growth: 'radial', motif: 'coral' }, true),
-      tendril: variant('Tendril', 'biomech', { growth: 'radial', motif: 'tendrils' }, true)
+      tendril: variant('Tendril', 'biomech', { growth: 'radial', motif: 'tendrils' }, true),
+      lightning: variant('Relámpago', 'fractal', { growth: 'recursive-lightning', motif: 'branches' })
     }
   },
   classics: {

@@ -38,11 +38,11 @@ export const FLUID_FIELDS_SCHEMA = {
   bloom: { type: 'number', default: 0.85, min: 0.0, max: 3.0, label: 'Bloom', group: 'Apariencia' },
   exposure: { type: 'number', default: 0.98, min: 0.2, max: 3.0, label: 'Exposición', group: 'Apariencia' },
   audio: { type: 'number', default: 1.0, min: 0.0, max: 1.0, label: 'Audio', group: 'Comportamiento' },
-  variant: { type: 'int', default: 0, min: 0, max: 4, label: 'Variante', group: 'Comportamiento' },
+  variant: { type: 'int', default: 0, min: 0, max: 5, label: 'Variante', group: 'Comportamiento' },
   seed: { type: 'int', default: 1, min: 0, max: 2147483647, label: 'Seed', group: 'Comportamiento' }
 };
 
-export const FLUID_VARIANTS = Object.freeze(['membrane', 'torus', 'ribbon', 'smoke', 'swarm']);
+export const FLUID_VARIANTS = Object.freeze(['membrane', 'torus', 'ribbon', 'smoke', 'swarm', 'vortex']);
 
 const FALLBACK_AUDIO = Object.freeze({
   enabled: false, level: 0, rms: 0, bass: 0, mid: 0, high: 0, beat: 0, energy: 0
@@ -111,6 +111,18 @@ export function createFluidHomeData(variant, size, seed = 1) {
         hx = Math.cos(angle) * radius + 0.24 * Math.sin(cluster * 2.1 + v * 3.0);
         hy = v * 1.35 + 0.34 * Math.sin(u * TAU * 5.0 + cluster) + (cluster - 1) * 0.35;
         hz = Math.sin(angle) * radius + 0.24 * Math.cos(cluster * 1.7 - v * 2.4);
+      } else if (kind === 5) {
+        // Vórtice: brazos espirales discretos, no un disco lleno.
+        const arms = 9;
+        const armIndex = Math.floor(u * arms);
+        const within = u * arms - armIndex;
+        const radial = v * 0.5 + 0.5; // 0 centro → 1 borde
+        const spiral = armIndex * (TAU / arms) + radial * 6.4 + (within - 0.5) * 0.26;
+        const radius = 0.22 + radial * 1.32 + (within - 0.5) * 0.08
+          + Math.sin(radial * 12.0 + armIndex) * 0.025;
+        hx = Math.cos(spiral) * radius;
+        hy = v * 0.045 + Math.sin(spiral * 2.0) * 0.018;
+        hz = Math.sin(spiral) * radius;
       } else {
         // Membrana original: cilindro abierto con pliegues orgánicos.
         const fold = Math.sin(theta * 3.0 + v * 2.2) * 0.20
@@ -305,14 +317,28 @@ void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
     const pointer = this.renderer.pointer || { x: 0, y: 0 };
     const dolly = kickPos * Number(map.kick?.cameraDolly ?? 0.03) * 8;
     const breath = body * Number(map.bassBody?.scale ?? 0.05) * 2;
-    const radius = 4.9 - dolly - breath + Math.sin(t * 0.09) * 0.35;
-    const angle = t * 0.11 + motion.flowPhase * 0.12 + pointer.x * 0.22;
-    this.eye = [
-      Math.sin(angle) * radius,
-      Math.sin(t * 0.07) * 1.15 + pointer.y * 0.9 + kickPos * 0.3,
-      Math.cos(angle) * radius
-    ];
-    const view = lookAt(this.eye, [0, 0, 0], [0, 1, 0]);
+    if ((p.variant | 0) === 5) {
+      // Vórtice: cámara casi cenital y más cerca para llenar el cuadro.
+      const radius = 3.2 - dolly * 0.6 - breath * 0.3;
+      const angle = t * 0.22 + pointer.x * 0.3;
+      this.eye = [
+        Math.sin(angle) * radius * 0.20,
+        3.4 + Math.sin(t * 0.07) * 0.18 + pointer.y * 0.4,
+        Math.cos(angle) * radius * 0.20
+      ];
+    } else {
+      const radius = 4.9 - dolly - breath + Math.sin(t * 0.09) * 0.35;
+      const angle = t * 0.11 + motion.flowPhase * 0.12 + pointer.x * 0.22;
+      this.eye = [
+        Math.sin(angle) * radius,
+        Math.sin(t * 0.07) * 1.15 + pointer.y * 0.9 + kickPos * 0.3,
+        Math.cos(angle) * radius
+      ];
+    }
+    // En el vórtice la cámara mira casi desde arriba: usar [0,1,0] como up
+    // deja el view matrix degenerado. Cambiamos el up para el disco espiral.
+    const up = (p.variant | 0) === 5 ? [0, 0, -1] : [0, 1, 0];
+    const view = lookAt(this.eye, [0, 0, 0], up);
     const proj = perspective((55 * Math.PI) / 180, this.renderer.width / Math.max(1, this.renderer.height), 0.1, 40);
     multiply(proj, view, this.viewProj);
 
@@ -342,16 +368,18 @@ void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
     gl.disable(gl.BLEND);
     gl.disable(gl.DEPTH_TEST);
 
+    const vortex = (p.variant | 0) === 5;
     this.updateProgram.use()
       .set('uPos', 0)
       .set('uVel', 1)
       .set('uHome', 2)
       .set('uTime', this.time)
       .set('uDt', dt)
-      .set('uSpeed', p.speed)
-      .set('uAmplitude', p.amplitude)
+      .set('uSpeed', p.speed * (vortex ? 0.55 : 1))
+      .set('uAmplitude', p.amplitude * (vortex ? 0.22 : 1))
       .set('uComplexity', p.complexity)
-      .set('uTurbulence', p.turbulence)
+      .set('uTurbulence', p.turbulence * (vortex ? 0.18 : 1))
+      .set('uVortex', vortex ? 1 : 0)
       .set('uAudioBass', sig.body)
       .set('uAudioMid', sig.mid)
       .set('uAudioHigh', sig.high)
@@ -406,17 +434,18 @@ void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
       .set('uViewProj', this.viewProj)
       .set('uResolution', res)
       .set('uTime', this.time)
-      .set('uPointSize', p.particleSize * 1.95)
-      .set('uOpacity', 0.62)
-      .set('uGlow', p.glow)
+      .set('uPointSize', p.particleSize * ((p.variant | 0) === 5 ? 0.5 : 1.95))
+      .set('uOpacity', (p.variant | 0) === 5 ? 0.6 : 0.62)
+      .set('uGlow', p.glow * ((p.variant | 0) === 5 ? 1.4 : 1))
       .set('uHue', p.hue)
       .set('uSaturation', p.saturation)
-      .set('uStretch', renderer.quality.trailLength)
+      .set('uStretch', renderer.quality.trailLength * ((p.variant | 0) === 5 ? 0.25 : 1))
       .set('uLightPos', this.lightPos)
       .set('uLightPower', 1.35 + sig.rms * 0.8)
       .set('uAudioHigh', sig.high)
       .set('uAudioRms', sig.rms)
       .set('uKick', sig.kickPos)
+      .set('uVortex', (p.variant | 0) === 5 ? 1 : 0)
       .set('uAudioAmount', 1);
 
     this._bindTexture(pos, 0);

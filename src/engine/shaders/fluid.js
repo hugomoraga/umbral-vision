@@ -25,6 +25,7 @@ uniform float uSpeed;
 uniform float uAmplitude;
 uniform float uComplexity;
 uniform float uTurbulence;
+uniform float uVortex;
 
 uniform float uAudioBass;
 uniform float uAudioMid;
@@ -61,9 +62,26 @@ void main() {
     snoise(home * 1.30 + vec3(0.0, t * 0.11, 0.0)),
     snoise(home * 1.05 + vec3(0.0, 0.0, t * 0.12))
   );
-  home += breathe * (0.10 + uAmplitude * 0.22 + bass * 0.22);
+  home += breathe * (0.10 + uAmplitude * 0.22 + bass * 0.22) * (1.0 - uVortex * 0.75);
   float pulse = 1.0 + 0.035 * sin(t * 0.35 + homeData.w * 6.2831) + bass * 0.09;
   home.xz *= pulse;
+
+  // Vórtice: mantenemos las partículas sobre los brazos espirales y dejamos
+  // que el audio module rotación/radio. Evita que el flujo disuelva la espiral.
+  if (uVortex > 0.5) {
+    float swirl = t * (0.06 + mid * 0.12) + uKick * 0.04;
+    float cs = cos(swirl);
+    float sn = sin(swirl);
+    vec2 xz = mat2(cs, -sn, sn, cs) * home.xz;
+    xz *= 1.0 + bass * 0.05 + uKick * 0.02;
+    vec3 rnd = hash33(home * 37.1 + seed * 19.7 + t * 0.001) - 0.5;
+    pos = vec3(xz.x, home.y, xz.y) + rnd * (0.006 + high * 0.006);
+    vel = vec3(0.0);
+    life = fract(life + uDt * (0.02 + high * 0.04));
+    outPos = vec4(pos, life);
+    outVel = vec4(vel, seed);
+    return;
+  }
 
   // Dominio deformado: el flujo se calcula sobre un espacio que respira.
   vec3 warp = vec3(
@@ -74,16 +92,16 @@ void main() {
   vec3 flowPos = (pos + warp) * (0.55 + uComplexity * 0.75);
 
   vec3 flow = organicFlow(flowPos + vec3(0.0, t * 0.05, 0.0), t, uComplexity);
-  flow *= uAmplitude * (0.85 + uTurbulence * 0.9) * (1.0 + mid * 1.4);
-  flow += curlNoise(pos * 4.2 + t * 0.21) * high * 0.35;
+  flow *= uAmplitude * (0.85 + uTurbulence * 0.9) * (1.0 + mid * 1.4) * (1.0 - uVortex * 0.85);
+  flow += curlNoise(pos * 4.2 + t * 0.21) * high * 0.35 * (1.0 - uVortex * 0.8);
 
   vec3 delta = home - pos;
   float dist = length(delta);
-  float spring = 2.4 + uComplexity * 1.8;
+  float spring = (2.4 + uComplexity * 1.8) * (1.0 + uVortex * 1.8);
 
   vec3 accel = flow * 3.2 + delta * spring;
   // Beat: impulso radial que atraviesa la membrana.
-  accel += normalize(pos + vec3(0.0001)) * (uKickImpulse * 4.5 + uKick * 0.65);
+  accel += normalize(pos + vec3(0.0001)) * (uKickImpulse * 4.5 * (1.0 - uVortex * 0.6) + uKick * 0.65);
 
   vel = vel * 0.94 + accel * uDt;
 
@@ -136,6 +154,7 @@ uniform float uAudioRms;
 uniform float uKick;
 uniform float uKickImpulse;
 uniform float uAudioAmount;
+uniform float uVortex;
 
 out vec2 vLocal;
 out vec3 vColor;
@@ -158,6 +177,21 @@ void main() {
   vec3 vel = velData.xyz;
   float life = posData.w;
   float param = homeData.w;
+
+  if (uVortex > 0.5) {
+    // El vórtice se dibuja directo desde su geometría espiral. Así el flujo
+    // no disuelve los brazos y el audio sólo rota/pulsa la estructura.
+    float swirl = uTime * (0.06 + uAudioRms * 0.05) + uKick * 0.04;
+    float cs = cos(swirl);
+    float sn = sin(swirl);
+    vec2 xz = mat2(cs, -sn, sn, cs) * homeData.xz;
+    xz *= 1.0 + uAudioHigh * 0.015 + uKick * 0.01;
+    vec3 rnd = hash33(homeData.xyz * 37.1 + param * 19.7 + uTime * 0.001) - 0.5;
+    xz += rnd.xz * (0.02 + uAudioHigh * 0.01);
+    pos = vec3(xz.x, homeData.y, xz.y);
+    vel = vec3(0.0);
+    life = 0.8;
+  }
 
   vec4 clipPos = uViewProj * vec4(pos, 1.0);
   if (clipPos.w <= 0.05) {
@@ -193,6 +227,7 @@ void main() {
   float band = snoise(homeData.xyz * 1.15 + vec3(0.0, uTime * 0.04, 0.0));
   float fine = snoise(homeData.xyz * 3.1 - vec3(uTime * 0.05, 0.0, 0.0));
   float tissue = smoothstep(-0.25, 0.55, band) * (0.62 + 0.38 * smoothstep(-0.45, 0.5, fine));
+  if (uVortex > 0.5) tissue = 1.0;
 
   float depth = max(clipPos.w, 0.25);
   float speed = length(vel);

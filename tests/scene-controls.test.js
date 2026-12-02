@@ -78,6 +78,21 @@ describe('scene controls', () => {
     expect(onTransitionChange).toHaveBeenCalledWith('wipe');
   });
 
+  it('permite elegir el estilo visual', () => {
+    const root = makeRoot();
+    const onStyleChange = vi.fn();
+    const controls = createSceneControls(root, {
+      getState: () => ({ scene: createScene({ effect: 'fluidFields', variant: 'vortex' }), styleId: 'nocturne' }),
+      onStyleChange
+    });
+    const { styleSelect } = controls.elements;
+    expect(styleSelect.value).toBe('nocturne');
+    expect(styleSelect.options.length).toBe(2);
+    styleSelect.value = 'natural';
+    styleSelect.dispatchEvent(new Event('change'));
+    expect(onStyleChange).toHaveBeenCalledWith('natural');
+  });
+
   it('cambia de modo y avisa', () => {
     const root = makeRoot();
     const onModeChange = vi.fn();

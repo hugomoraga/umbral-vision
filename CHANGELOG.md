@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Nocturne visual language (Fase 1)**: grade duotono de tres paradas en el
+  composite, estilo por escena (`natural`/`nocturne`), selector de estilo
+  persistente y post de escena sobre el post del efecto.
+- **Variante `vortex` de Fluid Fields**: disco de brazos espirales, partículas
+  finas y audio que rota/pulsa la estructura sin disolver los brazos.
+- **Roadmap Nocturne**: `lineLattice`, `lightning`, `datamosh` y `bioweb`
+  declaradas como planificadas y deshabilitadas en la UI.
 - **Thumbnails automáticos del historial**: captura del canvas visible
   (JPEG 160×100), asociación a la entrada y persistencia en IndexedDB.
 - **Hidratación al recargar**: los thumbnails persistidos se recuperan de forma

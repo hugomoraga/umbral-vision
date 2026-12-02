@@ -28,7 +28,7 @@ const PALETTES = [
 
 export const SAMPLER_SPECS = Object.freeze({
   fluidFields: {
-    variants: ['membrane', 'torus', 'ribbon'],
+    variants: ['membrane', 'torus', 'ribbon', 'smoke', 'swarm', 'vortex'],
     params: {
       density: { min: 0.55, max: 1, default: 0.9, sigma: 0.09 },
       speed: { min: 0.6, max: 1.8, default: 1, sigma: 0.16 },

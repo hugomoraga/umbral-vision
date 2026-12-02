@@ -307,7 +307,7 @@ la instancia. Catálogo en `src/scene/families.js`.
 
 | Familia | Variantes |
 |---|---|
-| Fluid Fields | `membrane`, `torus`, `ribbon`, `smoke`, `swarm` |
+| Fluid Fields | `membrane`, `torus`, `ribbon`, `smoke`, `swarm`, `vortex` |
 | Organic Structures | `knot`, `cell`, `coral`, `biomech` |
 | Mathematical Forms | `mandelbulb`, `knot`, `lattice`, `orb` |
 | Temporal Systems | `veil`, `echo`, `smear`, `tunnel` |
@@ -316,10 +316,39 @@ la instancia. Catálogo en `src/scene/families.js`.
 | Fractal Growth | `tree`, `glitch`, `coral`, `tendril` |
 | Clásicos | `matrix`, `glitch`, `melt`, `yinYang` |
 
-Todas las variantes declaradas están implementadas y disponibles en el sampler.
+Todas las variantes declaradas están implementadas y disponibles en el sampler,
+salvo las del roadmap Nocturne (`lineLattice`, `lightning`, `datamosh`,
+`bioweb`), que aparecen deshabilitadas como “próx.”.
 En GPU, Fluid cambia la geometría inicial de partículas, Organic cambia el
 mesh, Math y Temporal cambian branches del shader. En p5, la variante viaja en
 `config.variant` y cada efecto ajusta composición, paleta y movimiento.
+
+### Estilo Nocturne (v0.11)
+
+La escena puede declarar un estilo visual en `palette.mode` y `post`:
+
+- `natural`: conserva el post propio del efecto.
+- `nocturne`: ramp duotono de tres paradas (sombra, medio, highlight), bloom y
+  feedback altos, grano/viñeta marcados, pensado para el look monocromo
+  lila/blanco de las referencias de Cenizas.
+
+`PostPipeline` aplica el ramp sobre la luminancia final; `UmbralEngine` sólo usa
+el `post` de la escena cuando hay un estilo explícito (así no pisa el post de
+cada efecto en Natural). En p5, que no pasa por el post del engine, se usa un
+filtro CSS monocromo aproximado.
+
+La variante `vortex` es un disco de 9 brazos espirales dibujado desde su
+geometría de `home`; el audio rota/pulsa la estructura sin que el flujo disuelva
+los brazos. El estilo Nocturne + vortex es la aproximación de Fase 1 al túnel de
+la referencia.
+
+### Roadmap Nocturne
+
+- Fase 2: `lineLattice` (mandalas/geometría de líneas aditivas).
+- Fase 3: `lightning` (ramas recursivas con glow).
+- Fase 4: `datamosh` (bloques desplazados sobre feedback).
+- Fase 5: `bioweb` (red celular/Voronoi con filamentos).
+- Fase 6: pack curado Nocturne.
 
 Los 15 efectos p5 históricos siguen accesibles. Los marcados como `retire` o
 `merge` salen de la taxonomía principal y quedan bajo **Clásicos**; no se borra

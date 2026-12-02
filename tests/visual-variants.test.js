@@ -17,11 +17,11 @@ function signature(data) {
 
 describe('Fluid Fields variants', () => {
   it('expone las variantes declaradas', () => {
-    expect(FLUID_VARIANTS).toEqual(['membrane', 'torus', 'ribbon', 'smoke', 'swarm']);
+    expect(FLUID_VARIANTS).toEqual(['membrane', 'torus', 'ribbon', 'smoke', 'swarm', 'vortex']);
   });
 
-  it('membrane, torus, ribbon, smoke y swarm son estructuralmente distintas', () => {
-    const signatures = [0, 1, 2, 3, 4].map((variant) => signature(createFluidHomeData(variant, 12, 42).home));
+  it('membrane, torus, ribbon, smoke, swarm y vortex son estructuralmente distintas', () => {
+    const signatures = [0, 1, 2, 3, 4, 5].map((variant) => signature(createFluidHomeData(variant, 12, 42).home));
     for (let i = 0; i < signatures.length; i++) {
       for (let j = i + 1; j < signatures.length; j++) {
         expect(signatures[i], `variantes ${i}/${j}`).not.toEqual(signatures[j]);
@@ -37,7 +37,7 @@ describe('Fluid Fields variants', () => {
   });
 
   it('el sampler puede generar todas las variantes de Fluid Fields', () => {
-    for (const variant of ['membrane', 'torus', 'ribbon', 'smoke', 'swarm']) {
+    for (const variant of ['membrane', 'torus', 'ribbon', 'smoke', 'swarm', 'vortex']) {
       const scene = sampleScene({ familyId: 'fluidFields', variantId: variant, seed: 5 });
       expect(scene.variant).toBe(variant);
       expect(scene.effect).toBe('fluidFields');
@@ -49,7 +49,7 @@ describe('Fluid Fields variants', () => {
 
 describe('GPU variant coverage', () => {
   const gpuVariants = {
-    fluidFields: ['membrane', 'torus', 'ribbon', 'smoke', 'swarm'],
+    fluidFields: ['membrane', 'torus', 'ribbon', 'smoke', 'swarm', 'vortex'],
     organicStructures: ['knot', 'cell', 'coral', 'biomech'],
     mathematicalForms: ['mandelbulb', 'knot', 'lattice', 'orb'],
     temporalSystems: ['veil', 'echo', 'smear', 'tunnel']
@@ -62,6 +62,14 @@ describe('GPU variant coverage', () => {
         expect(scene.variant).toBe(variantId);
         expect(validateSample(scene), `${familyId}/${variantId}`).toEqual([]);
       }
+    }
+  });
+
+  it('el sampler no elige variantes planificadas', () => {
+    const planned = new Set(['lineLattice', 'lightning', 'datamosh', 'bioweb']);
+    for (let seed = 0; seed < 80; seed++) {
+      const scene = sampleScene({ seed });
+      expect(planned.has(scene.variant), `seed ${seed}: ${scene.variant}`).toBe(false);
     }
   });
 

@@ -7,6 +7,7 @@
 import { FAMILIES, listFamilies, resolveVariant, getFamilyForScene } from '../scene/families.js';
 import { PLAYBACK_MODES } from '../scene/playlist.js';
 import { TRANSITION_TYPES, TRANSITION_LABELS } from '../scene/transitionDirector.js';
+import { STYLE_IDS, STYLE_LABELS } from '../scene/styles.js';
 import { createIcon } from './icons.js';
 
 const MODE_LABELS = {
@@ -30,6 +31,7 @@ function el(tag, className, text) {
  *   onSelect?:(selection:{familyId:string, variantId:string, effect:string})=>void,
  *   onModeChange?:(mode:string)=>void,
  *   onTransitionChange?:(type:string)=>void,
+ *   onStyleChange?:(styleId:string)=>void,
  *   onGenerate?:()=>void,
  *   onMutate?:()=>void,
  *   onSave?:()=>void,
@@ -104,6 +106,18 @@ export function createSceneControls(root, options = {}) {
   }
   transitionRow.append(transitionSelect);
   root.append(transitionRow);
+
+  const styleRow = el('label', 'uv-scene-row');
+  styleRow.append(el('span', null, 'Estilo'));
+  const styleSelect = el('select', 'uv-select');
+  styleSelect.id = 'uv-style-select';
+  for (const styleId of STYLE_IDS) {
+    const option = el('option', null, STYLE_LABELS[styleId] || styleId);
+    option.value = styleId;
+    styleSelect.append(option);
+  }
+  styleRow.append(styleSelect);
+  root.append(styleRow);
 
   const actions = el('div', 'uv-scene-actions');
   const generateBtn = el('button', 'uv-btn', 'Generar');
@@ -209,6 +223,7 @@ export function createSceneControls(root, options = {}) {
     const scene = state.scene || null;
     if (state.mode && PLAYBACK_MODES.includes(state.mode)) modeSelect.value = state.mode;
     transitionSelect.value = state.transitionType || 'auto';
+    styleSelect.value = state.styleId || 'natural';
     let familyId = state.familyId
       || (scene ? getFamilyForScene(scene) : null)
       || familySelect.value
@@ -234,6 +249,7 @@ export function createSceneControls(root, options = {}) {
   });
   variantSelect.addEventListener('change', () => options.onSelect?.(currentSelection()));
   transitionSelect.addEventListener('change', () => options.onTransitionChange?.(transitionSelect.value));
+  styleSelect.addEventListener('change', () => options.onStyleChange?.(styleSelect.value));
   generateBtn.addEventListener('click', () => options.onGenerate?.());
   mutateBtn.addEventListener('click', () => options.onMutate?.());
   saveBtn.addEventListener('click', () => options.onSave?.());
@@ -249,7 +265,7 @@ export function createSceneControls(root, options = {}) {
     getSelection: currentSelection,
     get elements() {
       return {
-        root, modeSelect, familySelect, variantSelect, transitionSelect,
+        root, modeSelect, familySelect, variantSelect, transitionSelect, styleSelect,
         generateBtn, mutateBtn, saveBtn, status, historyList, classicBadge
       };
     },

@@ -228,6 +228,13 @@
   .uv-scene-row > span { flex-basis: 54px; }
 }
 
+/* Nocturne en p5: el post del engine no aplica al canvas 2D, así que
+ * aproximamos el grade con un filtro CSS monocromo lila. */
+body.uv-style-nocturne .p5Canvas {
+  filter: grayscale(1) sepia(0.35) hue-rotate(215deg) saturate(1.6)
+    contrast(1.08) brightness(0.95);
+}
+
 /* Layout responsive: el panel abierto no debe tapar el transporte. */
 @media (max-width: 1320px) and (min-width: 1181px) {
   body.uv-panel-open .uv-transport {

@@ -1,0 +1,42 @@
+# Proposal
+
+## Why
+
+Las imágenes de referencia de Cenizas (`/dispositivos/umbral-vision/`) muestran una estética muy distinta a los efectos actuales: monocromo lila/blanco, línea y partícula ultrafina, glow, feedback y alto detalle. No son capturas literales del generador p5: el `tunnel` actual dibuja elipses simples, el `mandala` hexágonos rellenos y el `fractal` ramas básicas. La brecha es de **lenguaje visual**, no de parámetros.
+
+Para acercarnos hay que agregar una capa de estilo global (duotono Nocturne + post) y variantes con técnicas de línea/partícula fina. Este change define el roadmap completo y arranca por la fase de mayor impacto: Nocturne + `vortex`.
+
+## What Changes
+
+- **Fase 1 — Nocturne + Vortex**
+  - Grade duotono por escena (sombra, medio, highlight) aplicado en el composite.
+  - Estilo Nocturne con bloom, grano, viñeta, aberración y feedback más altos.
+  - Selector de estilo (`Natural` / `Nocturne`) persistente.
+  - El `post` de la escena se aplica por encima del post del efecto, y viaja en presets/share.
+  - Nueva variante `vortex` de Fluid Fields: disco espiral de partículas finas con estelas.
+- **Roadmap posterior** (especificado, variantes declaradas como `planned` y deshabilitadas):
+  - `lineLattice` (Kinetic Geometry): mandalas/geometría de líneas aditivas finas.
+  - `lightning` (Fractal Growth): ramas recursivas con ruido y glow.
+  - `datamosh` (Temporal Systems): desplazamiento de bloques sobre feedback.
+  - `bioweb` (Organic Structures): red celular/Voronoi con filamentos.
+- **No BREAKING**: escenas y presets sin estilo siguen en `Natural`.
+
+## Capabilities
+
+### New Capabilities
+
+- `visual-style`: estilos visuales por escena, grade duotono, post y persistencia/share.
+
+### Modified Capabilities
+
+- `visual-families`: agrega `vortex` y declara las variantes Nocturne planificadas como no disponibles hasta su implementación.
+
+## Impact
+
+- `src/scene/Scene.js`: post duotono por defecto y normalización.
+- `src/scene/styles.js` (nuevo): presets Natural/Nocturne y aplicación a escenas.
+- `src/engine/core/PostPipeline.js` y `shaders/post.js`: uniforms y ramp duotono.
+- `src/engine/UmbralEngine.js`: merge del `scene.post` con el post del efecto.
+- `src/engine/effects/FluidFields.js` y `src/scene/families.js`: variante `vortex`.
+- `src/ui/sceneControls.js` y `src/ui/studio.js`: selector de estilo.
+- Tests y `docs/ENGINE.md`, `CHANGELOG.md`.

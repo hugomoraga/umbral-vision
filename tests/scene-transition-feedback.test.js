@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { resolveTransitionMs } from '../src/engine/UmbralEngine.js';
-import { MIX_FRAG, FEEDBACK_FRAG } from '../src/engine/shaders/post.js';
+import { MIX_FRAG, FEEDBACK_FRAG, COMPOSITE_FRAG } from '../src/engine/shaders/post.js';
 import {
   DEFAULT_AUDIO_MAP,
   getAudioMap,
@@ -32,6 +32,14 @@ describe('post shaders', () => {
     expect(MIX_FRAG).toContain('uSeed');
     expect(MIX_FRAG).toContain('0.22 * m');
     expect(MIX_FRAG).toContain('smoothstep(p - 0.12, p + 0.12');
+  });
+
+  it('el composite tiene el ramp duotono Nocturne', () => {
+    expect(COMPOSITE_FRAG).toContain('uDuotone');
+    expect(COMPOSITE_FRAG).toContain('uDuotoneShadow');
+    expect(COMPOSITE_FRAG).toContain('uDuotoneMid');
+    expect(COMPOSITE_FRAG).toContain('uDuotoneHighlight');
+    expect(COMPOSITE_FRAG).toContain('smoothstep(0.0, 0.5, lum)');
   });
 
   it('el feedback tiene zoom, rotación, warp, decay y clamp', () => {

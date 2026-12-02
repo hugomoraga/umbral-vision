@@ -10,7 +10,6 @@ import { Effects } from '../Effects.js';
 import { ENGINE_EFFECTS, isEngineEffect } from '../engine/registry.js';
 import {
   startVisualizer,
-  changeEffect,
   setScene,
   getScene,
   getFpsCounter,
@@ -41,7 +40,8 @@ import { createThumbnailStore } from '../scene/storage.js';
 import { createPlaylist, createSceneScheduler } from '../scene/playlist.js';
 import { sampleScene, mutateScene } from '../scene/sampler.js';
 import { createScene } from '../scene/Scene.js';
-import { getFamilyForScene, resolveVariant, getRetiredEffects } from '../scene/families.js';
+import { applyStyleToScene, styleFromScene } from '../scene/styles.js';
+import { getFamilyForScene, getDefaultVariantForEffect, resolveVariant, getRetiredEffects } from '../scene/families.js';
 import { downloadFrame, copyShareURL, parseShareURL } from './share.js';
 import { captureVisibleThumbnail } from './sceneThumbnails.js';
 import { showToast, initToastListener } from './toast.js';
@@ -103,6 +103,7 @@ const META = {
 const INTERVAL_KEY = 'umbral-vision:transition-interval';
 const MODE_KEY = 'umbral-vision:playback-mode';
 const TRANSITION_KEY = 'umbral-vision:transition-type';
+const STYLE_KEY = 'umbral-vision:visual-style';
 
 function buildRegistry() {
   const previews = {};
@@ -143,10 +144,13 @@ export function mountStudioUI() {
 
   let storedTransition = 'auto';
   try { storedTransition = localStorage.getItem(TRANSITION_KEY) || 'auto'; } catch { /* noop */ }
+  let storedStyle = 'natural';
+  try { storedStyle = localStorage.getItem(STYLE_KEY) || 'natural'; } catch { /* noop */ }
   const state = {
     current: initial,
     interval: shareParams.interval || Number(localStorage.getItem(INTERVAL_KEY)) || 10,
     transitionType: storedTransition,
+    styleId: storedStyle,
     auto: false,
     paused: false
   };
@@ -313,8 +317,9 @@ export function mountStudioUI() {
     getState: () => ({
       scene: safeScene(),
       mode: playlist.mode,
-      history: history.list(),
+      history: history.list({ withThumbnails: true }),
       transitionType: state.transitionType,
+      styleId: state.styleId,
       familyId: sceneFamilyId(safeScene()),
       variantId: safeScene()?.variant
     }),
@@ -322,6 +327,14 @@ export function mountStudioUI() {
       state.transitionType = type;
       try { localStorage.setItem(TRANSITION_KEY, type); } catch { /* noop */ }
       showToast(type === 'auto' ? 'Transiciones automáticas' : `Transición: ${type}`);
+    },
+    onStyleChange: (styleId) => {
+      state.styleId = styleId;
+      try { localStorage.setItem(STYLE_KEY, styleId); } catch { /* noop */ }
+      syncStyleClass();
+      const current = safeScene();
+      if (current) applyScene(current, { record: false, styleId });
+      showToast(styleId === 'nocturne' ? 'Estilo Nocturne' : 'Estilo Natural');
     },
     onSelect: ({ familyId, variantId }) => {
       const resolved = resolveVariant(familyId, variantId);
@@ -372,7 +385,11 @@ export function mountStudioUI() {
     },
     onHistorySelect: (id) => {
       const entry = history.get(id);
-      if (entry) applyScene(entry.scene, { silent: true });
+      if (!entry) return;
+      state.styleId = styleFromScene(entry.scene);
+      try { localStorage.setItem(STYLE_KEY, state.styleId); } catch { /* noop */ }
+      syncStyleClass();
+      applyScene(entry.scene, { silent: true, applyStyle: false });
     },
     onHistorySave: (id) => {
       const entry = history.get(id);
@@ -393,6 +410,10 @@ export function mountStudioUI() {
     return getFamilyForScene(scene);
   }
 
+  function syncStyleClass() {
+    document.body.classList.toggle('uv-style-nocturne', state.styleId === 'nocturne');
+  }
+
   function safeScene() {
     try { return getScene(); } catch { return null; }
   }
@@ -404,6 +425,7 @@ export function mountStudioUI() {
       mode: playlist.mode,
       history: history.list({ withThumbnails: true }),
       transitionType: state.transitionType,
+      styleId: state.styleId,
       familyId: sceneFamilyId(scene),
       variantId: scene?.variant
     });
@@ -462,12 +484,16 @@ export function mountStudioUI() {
       showToast('WebGL 2 no disponible en este navegador');
       return null;
     }
+    const targetStyle = options.applyStyle === false
+      ? null
+      : (options.styleId || state.styleId);
+    const prepared = targetStyle ? applyStyleToScene(scene, targetStyle) : scene;
     const transitionOptions = {};
     if (options.transitionMs != null) transitionOptions.transitionMs = options.transitionMs;
     const overrideType = options.transitionType
       || (state.transitionType !== 'auto' ? state.transitionType : null);
     if (overrideType) transitionOptions.transitionType = overrideType;
-    const applied = setScene(scene, transitionOptions);
+    const applied = setScene(prepared, transitionOptions);
     if (!applied) return null;
     state.current = applied.effect;
     if (thumbs) thumbs.highlight(applied.effect);
@@ -567,13 +593,10 @@ export function mountStudioUI() {
       showToast('WebGL 2 no disponible en este navegador');
       return;
     }
-    changeEffect(name, state.transitionType !== 'auto'
-      ? { transitionType: state.transitionType }
-      : undefined);
-    state.current = name;
-    if (thumbs) thumbs.highlight(name);
-    refreshEffectMeta();
-    refreshSceneControls();
+    applyScene(createScene({
+      effect: name,
+      variant: getDefaultVariantForEffect(name)
+    }), { record: false });
     if (state.auto) startAuto();
   }
 
@@ -844,7 +867,10 @@ export function mountStudioUI() {
   function applyPreset(preset) {
     if (!preset || !preset.state) return;
     if (preset.state.scene) {
-      applyScene(preset.state.scene, { silent: true });
+      state.styleId = styleFromScene(preset.state.scene);
+      try { localStorage.setItem(STYLE_KEY, state.styleId); } catch { /* noop */ }
+      syncStyleClass();
+      applyScene(preset.state.scene, { silent: true, applyStyle: false });
     } else if (ALL[preset.state.effect]) {
       selectEffect(preset.state.effect);
       if (isEngineEffect(preset.state.effect) && preset.state.params) {
@@ -939,6 +965,14 @@ export function mountStudioUI() {
   state.paused = isVisualizerPaused();
   paintPause();
   refreshEffectMeta();
+  const bootScene = safeScene();
+  const bootStyle = bootScene ? styleFromScene(bootScene) : 'natural';
+  if (bootStyle !== 'natural') {
+    state.styleId = bootStyle;
+  } else if (state.styleId !== 'natural' && bootScene) {
+    applyScene(bootScene, { record: false, transitionMs: 0 });
+  }
+  syncStyleClass();
   refreshSceneControls();
   history.hydrateThumbnails().then((count) => {
     if (count > 0) refreshSceneControls();
@@ -951,6 +985,17 @@ export function mountStudioUI() {
     });
   }
   scheduleIdle();
+
+  // Hook de inspección para demos y depuración en consola.
+  if (typeof window !== 'undefined') {
+    window.UV_STUDIO = {
+      getEngine,
+      getScene,
+      setScene,
+      getEngineStats,
+      getState: () => ({ ...state, immersive })
+    };
+  }
 
   return {
     selectEffect,

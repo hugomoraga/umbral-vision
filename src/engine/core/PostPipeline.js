@@ -220,6 +220,10 @@ export class PostPipeline {
       .set('uVignette', params.vignette ?? 0.55)
       .set('uGrain', params.grain ?? 0.035)
       .set('uAberration', params.aberration ?? 0.012)
+      .set('uDuotone', Math.max(0, Math.min(1, Number(params.duotone ?? 0))))
+      .set('uDuotoneShadow', params.duotoneShadow || [0.012, 0.010, 0.028])
+      .set('uDuotoneMid', params.duotoneMid || [0.32, 0.20, 0.62])
+      .set('uDuotoneHighlight', params.duotoneHighlight || [0.95, 0.93, 1.0])
       .set('uTime', params.time ?? 0)
       .set('uResolution', [output.width, output.height]);
 
