@@ -13,6 +13,7 @@
 
 import { Renderer } from './core/Renderer.js';
 import { PostPipeline } from './core/PostPipeline.js';
+import { mergePostParams } from './core/postParams.js';
 import { createFullscreenQuad } from './core/Geometry.js';
 import { supportsRenderFormat } from './core/RenderTarget.js';
 import { createEngineEffect, isEngineEffect } from './registry.js';
@@ -186,7 +187,8 @@ export function createEngine(options = {}) {
     // explícito (Nocturne). En Natural se conserva el look propio del efecto.
     const sceneStyle = currentScene?.palette?.mode;
     const scenePost = sceneStyle && sceneStyle !== 'procedural' ? currentScene.post : null;
-    const basePost = { ...effect.getPostParams(), ...(scenePost || {}) };
+    const effectPost = effect.getPostParams();
+    const basePost = mergePostParams(effectPost, scenePost);
     const audioAmount = audio.enabled ? (effect.params?.audio ?? 1) : 0;
     const audioMap = getAudioMap();
     const volumeExposure = Number(audioMap.volume?.exposure ?? 0.2);
@@ -214,10 +216,18 @@ export function createEngine(options = {}) {
       audioPost.feedbackDecay = Math.min(0.985, audioPost.feedbackDecay + boost.decay);
       audioPost.feedbackZoom = Math.max(0, audioPost.feedbackZoom + boost.zoom);
     }
-    post.render(sceneFrom || sceneTo, renderer.output, {
+    const finalPost = {
       ...basePost,
       ...audioPost,
-      ...postOverrides,
+      ...postOverrides
+    };
+    // Algunos efectos (líneas finas) declaran un techo de feedback para que
+    // el estilo Nocturne no disuelva la geometría en una nube.
+    if (Number.isFinite(effectPost.feedbackCap)) {
+      finalPost.feedback = Math.min(finalPost.feedback ?? effectPost.feedbackCap, effectPost.feedbackCap);
+    }
+    post.render(sceneFrom || sceneTo, renderer.output, {
+      ...finalPost,
       transitionType: transition?.type || 'dissolve',
       transitionDirection: transition?.direction || [1, 0],
       transitionSeed: transition?.seed || 0,

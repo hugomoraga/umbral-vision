@@ -11,9 +11,22 @@ Fluid Fields SHALL incluir una variante `vortex` estructuralmente distinta: part
 - **WHEN** se genera o selecciona `fluidFields/vortex`
 - **THEN** la geometría inicial es un disco espiral distinto de `membrane`, `torus`, `ribbon`, `smoke` y `swarm`
 
+### Requirement: Variante lineLattice
+
+Kinetic Geometry SHALL incluir una variante `lineLattice` implementada como
+efecto GPU de líneas finas aditivas. La geometría MUST ofrecer al menos los
+patrones flor de la vida, retícula geométrica y mándala, y MUST ser determinista
+por seed.
+
+#### Scenario: Generar lineLattice
+
+- **WHEN** se genera o selecciona `kineticGeometry/lineLattice`
+- **THEN** el motor dibuja segmentos finos con glow y el sampler puede generar
+  escenas con esa variante
+
 ### Requirement: Variantes Nocturne planificadas
 
-El catálogo SHALL declarar las variantes `lineLattice`, `lightning`, `datamosh` y `bioweb` como planificadas, visibles en la UI pero deshabilitadas. El sampler MUST NOT generarlas hasta que se marquen como implementadas.
+El catálogo SHALL declarar las variantes `lightning`, `datamosh` y `bioweb` como planificadas, visibles en la UI pero deshabilitadas. El sampler MUST NOT generarlas hasta que se marquen como implementadas.
 
 #### Scenario: Variante planificada en la UI
 

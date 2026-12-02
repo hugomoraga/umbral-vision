@@ -10,6 +10,7 @@ export const AUDIT_DECISIONS = Object.freeze(['keep', 'merge', 'refactor', 'reti
 
 export const EFFECT_AUDIT = Object.freeze({
   fluidFields: { decision: 'keep', family: 'fluidFields', variant: 'membrane', classic: false, reason: 'Técnica GPU propia y buena base de variantes.' },
+  lineLattice: { decision: 'keep', family: 'kineticGeometry', variant: 'lineLattice', classic: false, reason: 'Líneas finas aditivas para mandalas y retículas Nocturne.' },
   organicStructures: { decision: 'keep', family: 'organicStructures', variant: 'knot', classic: false, reason: 'Mesh 3D con Fresnel y silueta propia.' },
   mathematicalForms: { decision: 'keep', family: 'mathematicalForms', variant: 'mandelbulb', classic: false, reason: 'Raymarch + SDF con alto techo visual.' },
   temporalVeil: { decision: 'refactor', family: 'temporalSystems', variant: 'veil', classic: false, reason: 'Base del feedback global y de la familia temporal.' },
@@ -108,7 +109,7 @@ export const FAMILIES = Object.freeze({
       mandala: variant('Mándala', 'mandala', { symmetry: 'radial', motif: 'petals' }, true),
       sacred: variant('Sagrada', 'sacredGeometry', { symmetry: 'radial', motif: 'polygons' }, true),
       flower: variant('Flor', 'mandala', { symmetry: 'radial', motif: 'flower' }, true),
-      lineLattice: variant('Retícula de líneas', 'mandala', { symmetry: 'radial', motif: 'line-lattice' })
+      lineLattice: variant('Retícula de líneas', 'lineLattice', { symmetry: 'radial', motif: 'line-lattice', topology: 'line-segments' }, true)
     }
   },
   wavesAndFields: {

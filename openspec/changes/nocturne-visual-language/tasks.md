@@ -16,7 +16,7 @@
 
 ## 3. Roadmap declarado
 
-- [x] 3.1 Declarar `lineLattice`, `lightning`, `datamosh` y `bioweb` como variantes planificadas (`implemented:false`) en las familias correspondientes; verificar que la UI las muestra deshabilitadas y el sampler no las elige.
+- [x] 3.1 Declarar las variantes pendientes (`lightning`, `datamosh`, `bioweb`) como planificadas (`implemented:false`) en las familias correspondientes; verificar que la UI las muestra deshabilitadas y el sampler no las elige.
 - [x] 3.2 Documentar el roadmap y las fases en `docs/ENGINE.md` y `CHANGELOG.md`.
 
 ## 4. Deploy
@@ -26,7 +26,7 @@
 
 ## 5. Fases posteriores (pendientes)
 
-- [ ] 5.1 `lineLattice`: mandalas/geometría de líneas aditivas finas.
+- [x] 5.1 `lineLattice`: mandalas/geometría de líneas aditivas finas.
 - [ ] 5.2 `lightning`: ramas recursivas con ruido y glow.
 - [ ] 5.3 `datamosh`: desplazamiento de bloques sobre feedback.
 - [ ] 5.4 `bioweb`: red celular/Voronoi con filamentos.

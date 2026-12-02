@@ -13,8 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   persistente y post de escena sobre el post del efecto.
 - **Variante `vortex` de Fluid Fields**: disco de brazos espirales, partículas
   finas y audio que rota/pulsa la estructura sin disolver los brazos.
-- **Roadmap Nocturne**: `lineLattice`, `lightning`, `datamosh` y `bioweb`
-  declaradas como planificadas y deshabilitadas en la UI.
+- **Line Lattice (Fase 2)**: efecto GPU `lineLattice` con retícula hexagonal,
+  flor de la vida y mándala de líneas finas aditivas, shader con antialias
+  analítico, glow y techo de feedback para no disolver la geometría.
+- **Roadmap Nocturne**: `lightning`, `datamosh` y `bioweb` declaradas como
+  planificadas y deshabilitadas en la UI.
 - **Thumbnails automáticos del historial**: captura del canvas visible
   (JPEG 160×100), asociación a la entrada y persistencia en IndexedDB.
 - **Hidratación al recargar**: los thumbnails persistidos se recuperan de forma
@@ -25,8 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Organic Structures: `knot`, `cell`, `coral`, `biomech` (geometrías propias).
   - Mathematical Forms: `mandelbulb`, `knot`, `lattice`, `orb` (branches SDF).
   - Temporal Systems: `veil`, `echo`, `smear`, `tunnel` (emisión y feedback).
-  - Kinetic Geometry: `flower`; Waves & Fields: `interference`; Fractal Growth:
-    `coral`, `tendril`.
+  - Kinetic Geometry: `flower`, `lineLattice`; Waves & Fields: `interference`;
+    Fractal Growth: `coral`, `tendril`.
 - `getFamilyForScene()` resuelve familia + variante aunque un efecto p5 se
   comparta entre familias (por ejemplo `biomech` en Fractal Growth).
 - **Sitio del Studio en `docs/`** con la UX/UI del host KNDL (layout
@@ -39,7 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   validación, fingerprint determinista y codificación compacta para URLs.
 - **Catálogo de familias y auditoría** (`src/scene/families.js`): 7 familias +
   Clásicos, variantes estructurales y decisión `keep`/`merge`/`refactor`/`retire`
-  para los 19 efectos existentes.
+  para los 20 efectos existentes.
 - **Sampler, mutación y cruce** (`src/scene/sampler.js`) con restricciones por
   familia, PRNG determinista y linaje (`origin`/`parentId`).
 - **Playlist híbrida** (`src/scene/playlist.js`): modos curado/generativo/híbrido,

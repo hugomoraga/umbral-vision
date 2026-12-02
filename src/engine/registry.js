@@ -9,6 +9,7 @@ import { FluidFields, FLUID_FIELDS_SCHEMA } from './effects/FluidFields.js';
 import { OrganicStructures, ORGANIC_SCHEMA } from './effects/OrganicStructures.js';
 import { MathematicalForms, MATH_SCHEMA } from './effects/MathematicalForms.js';
 import { TemporalVeil, TEMPORAL_SCHEMA } from './effects/TemporalVeil.js';
+import { LineLattice, LINE_LATTICE_SCHEMA } from './effects/LineLattice.js';
 
 /**
  * Preview 2D aproximada para thumbnails de la UI (no usa WebGL).
@@ -117,6 +118,45 @@ export function drawTemporalPreview(ctx, width, height, time) {
   ctx.globalCompositeOperation = 'source-over';
 }
 
+export function drawLatticePreview(ctx, width, height, time) {
+  ctx.fillStyle = '#04040a';
+  ctx.fillRect(0, 0, width, height);
+  const cx = width / 2;
+  const cy = height / 2;
+  const r = Math.min(width, height) * 0.38;
+
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineWidth = 0.8;
+
+  // Corona y pétalos: lectura rápida de un mandala de líneas.
+  ctx.strokeStyle = 'rgba(214, 206, 255, 0.72)';
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.stroke();
+
+  for (let layer = 0; layer < 3; layer++) {
+    const lr = r * (0.32 + layer * 0.16);
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 + layer * 0.11 + time * 0.05;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * lr, cy + Math.sin(a) * lr, lr, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(190, 176, 255, ${0.28 + layer * 0.1})`;
+      ctx.stroke();
+    }
+  }
+
+  ctx.strokeStyle = 'rgba(238, 232, 255, 0.82)';
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2 + time * 0.05;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+    ctx.stroke();
+  }
+
+  ctx.globalCompositeOperation = 'source-over';
+}
+
 export const ENGINE_EFFECTS = {
   fluidFields: {
     label: 'Fluid Fields',
@@ -145,6 +185,13 @@ export const ENGINE_EFFECTS = {
     schema: TEMPORAL_SCHEMA,
     create: (renderer, params) => new TemporalVeil(renderer, params),
     preview: drawTemporalPreview
+  },
+  lineLattice: {
+    label: 'Line Lattice',
+    family: 'kinetic',
+    schema: LINE_LATTICE_SCHEMA,
+    create: (renderer, params) => new LineLattice(renderer, params),
+    preview: drawLatticePreview
   }
 };
 

@@ -51,7 +51,7 @@ import { createIcon } from './icons.js';
 
 const ORDER = [
   'fluidFields', 'organicStructures', 'mathematicalForms', 'temporalVeil',
-  'tunnel', 'spiral', 'mandala', 'particles', 'waves', 'fractal',
+  'tunnel', 'spiral', 'mandala', 'lineLattice', 'particles', 'waves', 'fractal',
   'matrix', 'glitch', 'melt', 'fractalGlitch', 'waveGlitch',
   'sacredGeometry', 'biomech', 'dune', 'yinYang'
 ];
@@ -64,6 +64,7 @@ const SHORT_LABELS = {
   tunnel: 'Túnel',
   spiral: 'Espiral',
   mandala: 'Mándala',
+  lineLattice: 'Líneas',
   particles: 'Partículas',
   waves: 'Olas',
   fractal: 'Árbol',
@@ -86,6 +87,7 @@ const META = {
   tunnel: ['Túnel', 'Elipses concéntricas en cámara infinita.', 'Clásico p5'],
   spiral: ['Espiral', 'Cromática en rotación continua.', 'Clásico p5'],
   mandala: ['Mándala', 'Simetría radial en capas.', 'Clásico p5'],
+  lineLattice: ['Retícula de líneas', 'Mándala geométrica de líneas finas aditivas.', 'Kinetic Geometry'],
   particles: ['Partículas', 'Campo de partículas reactivas.', 'Clásico p5'],
   waves: ['Olas', 'Ondas de frecuencia sobre el plano.', 'Clásico p5'],
   fractal: ['Árbol fractal', 'Recursión ramificada.', 'Clásico p5'],

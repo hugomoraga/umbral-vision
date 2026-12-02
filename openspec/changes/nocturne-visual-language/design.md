@@ -46,12 +46,12 @@ nocturne = {
     duotoneShadow: [0.012, 0.010, 0.028],
     duotoneMid: [0.32, 0.20, 0.62],
     duotoneHighlight: [0.95, 0.93, 1.0],
-    bloom: 1.1,
+    bloom: 0.92,
     grain: 0.035,
     vignette: 0.62,
     aberration: 0.012,
-    feedback: 0.38,
-    feedbackDecay: 0.94
+    feedback: 0.2,
+    feedbackDecay: 0.9
   }
 }
 ```
@@ -77,7 +77,11 @@ La variante se marca implementada y se agrega a la familia. El look fino se comp
 
 ### 5. Roadmap
 
-- **Fase 2 — lineLattice**: líneas paramétricas aditivas; shader de distancia a curvas o líneas instanciadas.
+- **Fase 2 — lineLattice (implementada)**: geometría pura de segmentos por patrón
+  (flor, retícula, mándala); cada segmento es un quad instanciado expandido en
+  píxeles. El fragment usa núcleo con antialias analítico + halo; el post
+  Nocturne aporta bloom y duotono. `feedbackCap` limita el arrastre para no
+  perder la línea.
 - **Fase 3 — lightning**: branching recursivo con ruido/glow o ridged FBM.
 - **Fase 4 — datamosh**: feedback con UV cuantizada en bloques y desplazamiento por ruido/audio.
 - **Fase 5 — bioweb**: Voronoi/cellular noise con bordes finos y filamentos.
@@ -91,4 +95,6 @@ Las variantes futuras se declaran en `families.js` con `implemented:false` para 
 - **Feedback alto puede lavar** → clamp existente y `feedbackDecay` acotado.
 - **Estilos en escenas viejas** → defaults `duotone:0` y migración sin pérdida.
 - **Vortex con partículas finas** → la densidad efectiva depende del perfil; usar `particleSize` y bloom.
+- **Líneas finas + feedback** → `lineLattice` declara `feedbackCap` y usa
+  antialias analítico; sin eso, Nocturne disuelve la retícula.
 - **Roadmap no implementado** → variantes planificadas deshabilitadas y specs/tareas pendientes.

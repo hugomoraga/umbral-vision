@@ -1,8 +1,9 @@
 # Umbral Vision — Generative Visual Engine (v0.9)
 
 Estado: **Slices 1–7 + studio UI + motor de audio con kick/tempo (v0.9)**.
-Cuatro familias GPU: **Fluid Fields**, **Organic Structures**, **Mathematical Forms** y
-**Temporal Systems**. Los 15 efectos p5 siguen funcionando sin cambios.
+Cuatro familias GPU (**Fluid Fields**, **Organic Structures**, **Mathematical Forms**,
+**Temporal Systems**) más **Line Lattice** en Kinetic Geometry. Los 15 efectos p5
+siguen funcionando sin cambios.
 
 ![Studio](media/studio.png)
 
@@ -48,13 +49,16 @@ src/engine/
     OrganicStructures.js   mesh orgánico con displacement
     MathematicalForms.js   Mandelbulb raymarched
     TemporalVeil.js        feedback de framebuffer
+    LineLattice.js         líneas finas instanciadas (flor/retícula/mándala)
   shaders/
     organic.js             vertex displacement + Fresnel/venas
     mathematical.js        SDF + ray marching
     temporal.js            acumulación / estelas
+    lattice.js             quads de línea + núcleo/halo + antialias
   math/
     mat4.js                perspective/lookAt/multiply
     organicGeometry.js     torus knot procedural (testeable)
+    latticeGeometry.js     segmentos de flor/retícula/mándala (testeable)
     random.js              mulberry32 + hash determinista
   core/Mesh.js             VAO/VBO indexado
 ```
@@ -135,7 +139,7 @@ El mismo efecto con `hue: 0.035`, `seed: 47`:
 
 ![Fluid Fields ámbar](media/fluid-fields-amber.png)
 
-## 4. Las cuatro familias
+## 4. Las familias GPU
 
 | Efecto | Familia | Técnica matemática / gráfica |
 |---|---|---|
@@ -143,6 +147,7 @@ El mismo efecto con `hue: 0.035`, `seed: 47`:
 | `organicStructures` | Organic Structures | superficie paramétrica (torus knot), displacement, Fresnel |
 | `mathematicalForms` | Mathematical Forms | Mandelbulb raymarched, SDF, gradiente, oclusión |
 | `temporalVeil` | Temporal Systems | ping-pong de framebuffer, acumulación, estelas |
+| `lineLattice` | Kinetic Geometry | segmentos instanciados, antialias analítico, glow aditivo |
 
 ### Organic Structures
 
@@ -245,7 +250,7 @@ Todos los valores abstractos viven en el JSON:
 Prioridad: defaults embebidos → `audio-map.json` → `window.UV_AUDIO_MAP` → overrides
 de la UI en localStorage. El JSON se puede editar sin tocar código.
 
-### Las cuatro familias
+### Las familias GPU
 
 | Familia | Kick | Graves | Medios | Agudos |
 |---|---|---|---|---|
@@ -311,14 +316,14 @@ la instancia. Catálogo en `src/scene/families.js`.
 | Organic Structures | `knot`, `cell`, `coral`, `biomech` |
 | Mathematical Forms | `mandelbulb`, `knot`, `lattice`, `orb` |
 | Temporal Systems | `veil`, `echo`, `smear`, `tunnel` |
-| Kinetic Geometry | `tunnel`, `spiral`, `mandala`, `sacred`, `flower` |
+| Kinetic Geometry | `tunnel`, `spiral`, `mandala`, `sacred`, `flower`, `lineLattice` |
 | Waves & Fields | `waves`, `glitch`, `dunes`, `interference` |
 | Fractal Growth | `tree`, `glitch`, `coral`, `tendril` |
 | Clásicos | `matrix`, `glitch`, `melt`, `yinYang` |
 
 Todas las variantes declaradas están implementadas y disponibles en el sampler,
-salvo las del roadmap Nocturne (`lineLattice`, `lightning`, `datamosh`,
-`bioweb`), que aparecen deshabilitadas como “próx.”.
+salvo las del roadmap Nocturne (`lightning`, `datamosh`, `bioweb`), que aparecen
+deshabilitadas como “próx.”.
 En GPU, Fluid cambia la geometría inicial de partículas, Organic cambia el
 mesh, Math y Temporal cambian branches del shader. En p5, la variante viaja en
 `config.variant` y cada efecto ajusta composición, paleta y movimiento.
@@ -342,9 +347,23 @@ geometría de `home`; el audio rota/pulsa la estructura sin que el flujo disuelv
 los brazos. El estilo Nocturne + vortex es la aproximación de Fase 1 al túnel de
 la referencia.
 
+### Line Lattice (Fase 2)
+
+`lineLattice` es un efecto GPU propio dentro de Kinetic Geometry. Genera
+segmentos 2D deterministas en `src/engine/math/latticeGeometry.js` con tres
+patrones: flor de la vida (`flower`), retícula hexagonal (`geometry`) y mándala
+(`mandala`). Cada segmento se dibuja como un quad instanciado; el vertex shader
+lo expande en píxeles y el fragment usa un núcleo con antialias analítico más un
+halo gaussiano. El bloom del post convierte el conjunto en filamentos.
+
+El efecto declara `feedbackCap: 0.12`: aunque la escena Nocturne pida más
+feedback, el engine limita el arrastre para que la geometría no se disuelva en
+una nube. El reveal inicial dibuja las líneas en orden; `density` descarta
+líneas al azar para conservar el círculo exterior.
+
 ### Roadmap Nocturne
 
-- Fase 2: `lineLattice` (mandalas/geometría de líneas aditivas).
+- Fase 2 (implementada): `lineLattice` (mandalas/geometría de líneas aditivas).
 - Fase 3: `lightning` (ramas recursivas con glow).
 - Fase 4: `datamosh` (bloques desplazados sobre feedback).
 - Fase 5: `bioweb` (red celular/Voronoi con filamentos).

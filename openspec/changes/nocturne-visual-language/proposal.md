@@ -14,8 +14,11 @@ Para acercarnos hay que agregar una capa de estilo global (duotono Nocturne + po
   - Selector de estilo (`Natural` / `Nocturne`) persistente.
   - El `post` de la escena se aplica por encima del post del efecto, y viaja en presets/share.
   - Nueva variante `vortex` de Fluid Fields: disco espiral de partículas finas con estelas.
+- **Fase 2 — Line Lattice**
+  - Efecto GPU `lineLattice` en Kinetic Geometry: flor de la vida, retícula
+    hexagonal y mándala de líneas finas aditivas con antialias y glow.
+  - Techo de feedback por efecto para que Nocturne no disuelva la geometría.
 - **Roadmap posterior** (especificado, variantes declaradas como `planned` y deshabilitadas):
-  - `lineLattice` (Kinetic Geometry): mandalas/geometría de líneas aditivas finas.
   - `lightning` (Fractal Growth): ramas recursivas con ruido y glow.
   - `datamosh` (Temporal Systems): desplazamiento de bloques sobre feedback.
   - `bioweb` (Organic Structures): red celular/Voronoi con filamentos.
@@ -37,6 +40,9 @@ Para acercarnos hay que agregar una capa de estilo global (duotono Nocturne + po
 - `src/scene/styles.js` (nuevo): presets Natural/Nocturne y aplicación a escenas.
 - `src/engine/core/PostPipeline.js` y `shaders/post.js`: uniforms y ramp duotono.
 - `src/engine/UmbralEngine.js`: merge del `scene.post` con el post del efecto.
-- `src/engine/effects/FluidFields.js` y `src/scene/families.js`: variante `vortex`.
+- `src/engine/effects/FluidFields.js`: variante `vortex`.
+- `src/engine/effects/LineLattice.js`, `src/engine/math/latticeGeometry.js`,
+  `src/engine/shaders/lattice.js`: efecto `lineLattice`.
+- `src/scene/families.js`: variantes `vortex` y `lineLattice`.
 - `src/ui/sceneControls.js` y `src/ui/studio.js`: selector de estilo.
 - Tests y `docs/ENGINE.md`, `CHANGELOG.md`.

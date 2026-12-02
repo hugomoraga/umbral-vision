@@ -37,12 +37,12 @@ export const STYLES = Object.freeze({
       duotoneShadow: [0.010, 0.008, 0.020],
       duotoneMid: [0.40, 0.34, 0.58],
       duotoneHighlight: [0.98, 0.97, 1.0],
-      bloom: 1.15,
+      bloom: 0.92,
       grain: 0.04,
       vignette: 0.66,
       aberration: 0.012,
-      feedback: 0.38,
-      feedbackDecay: 0.94
+      feedback: 0.2,
+      feedbackDecay: 0.9
     })
   })
 });

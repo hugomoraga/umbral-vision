@@ -91,6 +91,24 @@ export const SAMPLER_SPECS = Object.freeze({
       exposure: { min: 0.6, max: 1.5, default: 0.95, sigma: 0.15 },
       audio: { min: 0.6, max: 1, default: 1, sigma: 0.08 }
     }
+  },
+  kineticGeometry: {
+    variants: ['tunnel', 'spiral', 'mandala', 'sacred', 'flower', 'lineLattice'],
+    params: {
+      pattern: { min: 0, max: 2, default: 1, sigma: 0.7 },
+      layers: { min: 1, max: 6, default: 4, sigma: 1.1 },
+      points: { min: 4, max: 32, default: 6, sigma: 3.5 },
+      density: { min: 0.35, max: 1, default: 0.92, sigma: 0.12 },
+      speed: { min: 0.3, max: 2, default: 1, sigma: 0.22 },
+      complexity: { min: 0, max: 1, default: 0.55, sigma: 0.18 },
+      lineWidth: { min: 0.4, max: 2.4, default: 1.45, sigma: 0.3 },
+      hue: { min: 0, max: 1, default: 0.56, sigma: 0.16 },
+      saturation: { min: 0.2, max: 1, default: 0.55, sigma: 0.16 },
+      glow: { min: 0.4, max: 2.4, default: 1.25, sigma: 0.3 },
+      bloom: { min: 0.3, max: 1.8, default: 0.92, sigma: 0.24 },
+      exposure: { min: 0.6, max: 1.5, default: 1, sigma: 0.16 },
+      audio: { min: 0.6, max: 1, default: 1, sigma: 0.08 }
+    }
   }
 });
 
