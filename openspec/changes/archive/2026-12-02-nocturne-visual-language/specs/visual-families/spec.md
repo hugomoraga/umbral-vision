@@ -118,16 +118,17 @@ quitarlos de la lista visible.
 
 ### Requirement: Roadmap Nocturne completo
 
-Las variantes del roadmap (`vortex`, `lineLattice`, `lightning`, `datamosh` y
-`bioweb`) SHALL estar implementadas y disponibles para el sampler. No MUST
-quedar variantes planificadas del roadmap.
+Las variantes del roadmap (`vortex`, `lineLattice`, `lightning`, `datamosh`,
+`bioweb`) y las derivadas de thumbnails (`burst`, `arcs`, `nebula`) SHALL estar
+implementadas y disponibles para el sampler y la UI. No MUST quedar variantes
+planificadas del roadmap.
 
-#### Scenario: Variante planificada en la UI
+#### Scenario: Variantes del roadmap disponibles
 
 - **WHEN** el usuario abre el selector de variantes
-- **THEN** las planificadas aparecen como “próx.” y no se pueden seleccionar
+- **THEN** las variantes del roadmap están disponibles y no aparecen como “próx.”
 
-#### Scenario: Sampler no elige planificadas
+#### Scenario: Sampler elige solo implementadas
 
 - **WHEN** el sampler genera escenas
 - **THEN** solo elige variantes implementadas
