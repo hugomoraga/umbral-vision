@@ -14,6 +14,7 @@ export const EFFECT_AUDIT = Object.freeze({
   lightning: { decision: 'keep', family: 'fractalGrowth', variant: 'lightning', classic: false, reason: 'Árbol fractal de ramas eléctricas para el lenguaje Nocturne.' },
   bioweb: { decision: 'keep', family: 'organicStructures', variant: 'bioweb', classic: false, reason: 'Red celular Voronoi con filamentos finos.' },
   burst: { decision: 'keep', family: 'kineticGeometry', variant: 'burst', classic: false, reason: 'Estallido radial de partículas y rayos.' },
+  arcs: { decision: 'keep', family: 'kineticGeometry', variant: 'arcs', classic: false, reason: 'Arcos espirales concéntricos.' },
   organicStructures: { decision: 'keep', family: 'organicStructures', variant: 'knot', classic: false, reason: 'Mesh 3D con Fresnel y silueta propia.' },
   mathematicalForms: { decision: 'keep', family: 'mathematicalForms', variant: 'mandelbulb', classic: false, reason: 'Raymarch + SDF con alto techo visual.' },
   temporalVeil: { decision: 'refactor', family: 'temporalSystems', variant: 'veil', classic: false, reason: 'Base del feedback global y de la familia temporal.' },
@@ -113,7 +114,8 @@ export const FAMILIES = Object.freeze({
       sacred: variant('Sagrada', 'sacredGeometry', { symmetry: 'radial', motif: 'polygons' }, true),
       flower: variant('Flor', 'mandala', { symmetry: 'radial', motif: 'flower' }, true),
       lineLattice: variant('Retícula de líneas', 'lineLattice', { symmetry: 'radial', motif: 'line-lattice', topology: 'line-segments' }, true),
-      burst: variant('Estallido', 'burst', { symmetry: 'radial', motif: 'particles', topology: 'radial-burst' }, true)
+      burst: variant('Estallido', 'burst', { symmetry: 'radial', motif: 'particles', topology: 'radial-burst' }, true),
+      arcs: variant('Arcos', 'arcs', { symmetry: 'spiral', motif: 'arcs', topology: 'spiral-arcs' }, true)
     }
   },
   wavesAndFields: {
@@ -173,7 +175,7 @@ export const NOCTURNE_VARIANTS = Object.freeze({
   organicStructures: Object.freeze(['knot', 'cell', 'coral', 'biomech', 'bioweb']),
   mathematicalForms: Object.freeze(['mandelbulb', 'knot', 'lattice', 'orb']),
   temporalSystems: Object.freeze(['veil', 'echo', 'smear', 'tunnel', 'datamosh']),
-  kineticGeometry: Object.freeze(['lineLattice', 'burst']),
+  kineticGeometry: Object.freeze(['lineLattice', 'burst', 'arcs']),
   fractalGrowth: Object.freeze(['lightning'])
 });
 

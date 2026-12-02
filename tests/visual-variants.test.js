@@ -9,6 +9,7 @@ import { createLatticeGeometry, LATTICE_PATTERNS } from '../src/engine/math/latt
 import { createLightningGeometry } from '../src/engine/math/lightningGeometry.js';
 import { BIOWEB_FRAG } from '../src/engine/shaders/bioweb.js';
 import { BURST_FRAG } from '../src/engine/shaders/burst.js';
+import { ARCS_FRAG } from '../src/engine/shaders/arcs.js';
 import { LIGHTNING_FRAG, LIGHTNING_VERT } from '../src/engine/shaders/lightning.js';
 
 function signature(data) {
@@ -76,6 +77,13 @@ describe('GPU variant coverage', () => {
     expect(scene.variant).toBe('lineLattice');
     expect(scene.effect).toBe('lineLattice');
     expect(validateSample(scene), 'kineticGeometry/lineLattice').toEqual([]);
+  });
+
+  it('el sampler puede generar arcs', () => {
+    const scene = sampleScene({ familyId: 'kineticGeometry', variantId: 'arcs', seed: 43 });
+    expect(scene.variant).toBe('arcs');
+    expect(scene.effect).toBe('arcs');
+    expect(validateSample(scene), 'kineticGeometry/arcs').toEqual([]);
   });
 
   it('el sampler puede generar burst', () => {
@@ -217,5 +225,15 @@ describe('Burst shader', () => {
     expect(BURST_FRAG).toContain('dots');
     expect(BURST_FRAG).toContain('uDensity');
     expect(BURST_FRAG).toContain('uSpread');
+  });
+});
+
+
+describe('Arcs shader', () => {
+  it('usa dos escalas de arcos y fase espiral', () => {
+    expect(ARCS_FRAG).toContain('rings');
+    expect(ARCS_FRAG).toContain('arcs');
+    expect(ARCS_FRAG).toContain('uTwist');
+    expect(ARCS_FRAG).toContain('phase2');
   });
 });

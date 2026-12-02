@@ -2,8 +2,8 @@
 
 Estado: **Slices 1–7 + studio UI + motor de audio con kick/tempo (v0.9)**.
 Cuatro familias GPU (**Fluid Fields**, **Organic Structures**, **Mathematical Forms**,
-**Temporal Systems**) más **Line Lattice** y **Burst** en Kinetic Geometry,
-**Lightning** en Fractal Growth y **Bioweb** en Organic Structures. Los 15 efectos p5 siguen
+**Temporal Systems**) más **Line Lattice**, **Burst** y **Arcs** en Kinetic
+Geometry, **Lightning** en Fractal Growth y **Bioweb** en Organic Structures. Los 15 efectos p5 siguen
 funcionando sin cambios.
 
 ![Studio](media/studio.png)
@@ -54,6 +54,7 @@ src/engine/
     Lightning.js           árbol fractal de ramas eléctricas
     Bioweb.js              red celular Voronoi con filamentos
     Burst.js               estallido radial de partículas y rayos
+    Arcs.js                arcos espirales concéntricos
   shaders/
     organic.js             vertex displacement + Fresnel/venas
     mathematical.js        SDF + ray marching
@@ -62,6 +63,7 @@ src/engine/
     lightning.js           jitter coherente + pulso de energía
     bioweb.js              Voronoi doble + máscara orgánica
     burst.js               rayos radiales + anillo + partículas
+    arcs.js                arcos espirales en dos escalas
   math/
     mat4.js                perspective/lookAt/multiply
     organicGeometry.js     torus knot procedural (testeable)
@@ -159,6 +161,7 @@ El mismo efecto con `hue: 0.035`, `seed: 47`:
 | `lightning` | Fractal Growth | árbol fractal recursivo, jitter coherente, MAX blending |
 | `bioweb` | Organic Structures | Voronoi doble, filamentos, máscara orgánica |
 | `burst` | Kinetic Geometry | rayos radiales, anillo y partículas polares |
+| `arcs` | Kinetic Geometry | arcos espirales en dos escalas |
 
 ### Organic Structures
 
@@ -330,7 +333,7 @@ la instancia. Catálogo en `src/scene/families.js`.
 | Organic Structures | `knot`, `cell`, `coral`, `biomech`, `bioweb` |
 | Mathematical Forms | `mandelbulb`, `knot`, `lattice`, `orb` |
 | Temporal Systems | `veil`, `echo`, `smear`, `tunnel`, `datamosh` |
-| Kinetic Geometry | `tunnel`, `spiral`, `mandala`, `sacred`, `flower`, `lineLattice`, `burst` |
+| Kinetic Geometry | `tunnel`, `spiral`, `mandala`, `sacred`, `flower`, `lineLattice`, `burst`, `arcs` |
 | Waves & Fields | `waves`, `glitch`, `dunes`, `interference` |
 | Fractal Growth | `tree`, `glitch`, `coral`, `tendril`, `lightning` |
 | Clásicos | `matrix`, `glitch`, `melt`, `yinYang` |
@@ -410,6 +413,12 @@ huecos negros. Los bordes de celda se dibujan con `F2 - F1` y un halo
 exponencial; los filamentos suman ruido de alta frecuencia. El audio expande la
 red, mueve el warp y pulsa el glow.
 
+### Arcs (Fase 8)
+
+`arcs` nace del thumbnail temporal de arcos. Es un fullscreen shader en Kinetic
+Geometry: anillos finos cortados por una fase que gira con el radio, en dos
+escalas, más núcleo. La torsión y el audio abren o cierran la espiral.
+
 ### Burst (Fase 7)
 
 `burst` nace del thumbnail radial de Mathematical Forms. Es un fullscreen
@@ -425,6 +434,7 @@ perder el centro; el audio abre la estructura y pulsa el glow.
 - Fase 5 (implementada): `bioweb` (red celular/Voronoi con filamentos).
 - Fase 6 (implementada): pack curado Nocturne.
 - Fase 7 (implementada): `burst`, estallido radial inspirado en el thumbnail.
+- Fase 8 (implementada): `arcs`, arcos espirales inspirados en el thumbnail.
 
 ### Catálogo Nocturne y pack curado (Fase 6)
 

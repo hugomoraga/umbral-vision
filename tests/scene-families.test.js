@@ -29,9 +29,9 @@ describe('family catalog', () => {
     }
   });
 
-  it('audita los 23 efectos con una decisión válida', () => {
+  it('audita los 24 efectos con una decisión válida', () => {
     const effects = Object.keys(EFFECT_AUDIT);
-    expect(effects).toHaveLength(23);
+    expect(effects).toHaveLength(24);
     for (const effect of effects) {
       const audit = getAudit(effect);
       expect(AUDIT_DECISIONS).toContain(audit.decision);
@@ -65,7 +65,7 @@ describe('family catalog', () => {
     ]);
     expect(families.some((family) => family.id === 'wavesAndFields')).toBe(false);
     expect(families.some((family) => family.id === 'classics')).toBe(false);
-    expect(Object.keys(NOCTURNE_CATALOG.kineticGeometry.variants)).toEqual(['lineLattice', 'burst']);
+    expect(Object.keys(NOCTURNE_CATALOG.kineticGeometry.variants)).toEqual(['lineLattice', 'burst', 'arcs']);
     expect(Object.keys(NOCTURNE_CATALOG.fractalGrowth.variants)).toEqual(['lightning']);
     expect(NOCTURNE_CATALOG.kineticGeometry.defaultVariant).toBe('lineLattice');
     expect(NOCTURNE_CATALOG.fractalGrowth.defaultVariant).toBe('lightning');

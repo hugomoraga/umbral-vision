@@ -50,7 +50,7 @@ Cada efecto existente SHALL tener una decisión de auditoría: `keep`, `merge`, 
 #### Scenario: Cobertura completa de la auditoría
 
 - **WHEN** se publica la taxonomía de familias
-- **THEN** los 23 efectos existentes tienen una decisión de auditoría registrada y ninguna queda sin clasificar
+- **THEN** los 24 efectos existentes tienen una decisión de auditoría registrada y ninguna queda sin clasificar
 
 ### Requirement: Los efectos retirados siguen accesibles
 

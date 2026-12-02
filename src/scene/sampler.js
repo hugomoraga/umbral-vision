@@ -97,7 +97,7 @@ export const SAMPLER_SPECS = Object.freeze({
     }
   },
   kineticGeometry: {
-    variants: ['tunnel', 'spiral', 'mandala', 'sacred', 'flower', 'lineLattice', 'burst'],
+    variants: ['tunnel', 'spiral', 'mandala', 'sacred', 'flower', 'lineLattice', 'burst', 'arcs'],
     params: {
       pattern: { min: 0, max: 2, default: 1, sigma: 0.7 },
       layers: { min: 1, max: 6, default: 4, sigma: 1.1 },
@@ -107,6 +107,7 @@ export const SAMPLER_SPECS = Object.freeze({
       complexity: { min: 0, max: 1, default: 0.55, sigma: 0.18 },
       lineWidth: { min: 0.4, max: 2.4, default: 1.45, sigma: 0.3 },
       spread: { min: 0, max: 1.5, default: 0.6, sigma: 0.2 },
+      twist: { min: 0, max: 2, default: 0.8, sigma: 0.25 },
       hue: { min: 0, max: 1, default: 0.56, sigma: 0.16 },
       saturation: { min: 0.2, max: 1, default: 0.55, sigma: 0.16 },
       glow: { min: 0.4, max: 2.4, default: 1.25, sigma: 0.3 },

@@ -68,7 +68,7 @@ import { createIcon } from './icons.js';
 
 const ORDER = [
   'fluidFields', 'organicStructures', 'mathematicalForms', 'temporalVeil',
-  'tunnel', 'spiral', 'mandala', 'lineLattice', 'burst', 'particles', 'waves', 'fractal', 'lightning',
+  'tunnel', 'spiral', 'mandala', 'lineLattice', 'burst', 'arcs', 'particles', 'waves', 'fractal', 'lightning',
   'matrix', 'glitch', 'melt', 'fractalGlitch', 'waveGlitch',
   'sacredGeometry', 'biomech', 'bioweb', 'dune', 'yinYang'
 ];
@@ -83,6 +83,7 @@ const SHORT_LABELS = {
   mandala: 'Mándala',
   lineLattice: 'Líneas',
   burst: 'Estallido',
+  arcs: 'Arcos',
   particles: 'Partículas',
   waves: 'Olas',
   fractal: 'Árbol',
@@ -109,6 +110,7 @@ const META = {
   mandala: ['Mándala', 'Simetría radial en capas.', 'Clásico p5'],
   lineLattice: ['Retícula de líneas', 'Mándala geométrica de líneas finas aditivas.', 'Kinetic Geometry'],
   burst: ['Estallido', 'Estallido radial de partículas y rayos.', 'Kinetic Geometry'],
+  arcs: ['Arcos', 'Arcos espirales concéntricos.', 'Kinetic Geometry'],
   particles: ['Partículas', 'Campo de partículas reactivas.', 'Clásico p5'],
   waves: ['Olas', 'Ondas de frecuencia sobre el plano.', 'Clásico p5'],
   fractal: ['Árbol fractal', 'Recursión ramificada.', 'Clásico p5'],
@@ -130,7 +132,7 @@ const MODE_KEY = 'umbral-vision:playback-mode';
 const TRANSITION_KEY = 'umbral-vision:transition-type';
 const STYLE_KEY = 'umbral-vision:visual-style';
 const NOCTURNE_PACK_KEY = 'umbral-vision:nocturne-pack';
-const NOCTURNE_PACK_VERSION = '2';
+const NOCTURNE_PACK_VERSION = '3';
 
 function buildRegistry() {
   const previews = {};

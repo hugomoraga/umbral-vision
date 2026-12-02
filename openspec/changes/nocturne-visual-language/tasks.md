@@ -32,3 +32,4 @@
 - [x] 5.4 `bioweb`: red celular/Voronoi con filamentos.
 - [x] 5.5 Pack curado Nocturne con presets de todas las variantes; catálogo de UI filtrado y presets viejos archivados.
 - [x] 5.6 `burst`: estallido radial inspirado en el thumbnail de Mathematical Forms.
+- [x] 5.7 `arcs`: arcos espirales inspirados en el thumbnail temporal.

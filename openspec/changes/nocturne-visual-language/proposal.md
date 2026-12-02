@@ -36,6 +36,9 @@ Para acercarnos hay que agregar una capa de estilo global (duotono Nocturne + po
   - Efecto GPU `burst` de Kinetic Geometry: estallido radial de rayos, anillo
     y partículas polares.
   - Preset curado y thumbnail real.
+- **Fase 8 — Arcs**
+  - Efecto GPU `arcs` de Kinetic Geometry: arcos espirales en dos escalas.
+  - Preset curado y thumbnail real.
 - **No BREAKING**: escenas y presets sin estilo siguen en `Natural`.
 
 ## Capabilities
@@ -63,6 +66,7 @@ Para acercarnos hay que agregar una capa de estilo global (duotono Nocturne + po
 - `src/engine/effects/Bioweb.js`, `src/engine/shaders/bioweb.js`: efecto
   `bioweb`.
 - `src/engine/effects/Burst.js`, `src/engine/shaders/burst.js`: efecto `burst`.
+- `src/engine/effects/Arcs.js`, `src/engine/shaders/arcs.js`: efecto `arcs`.
 - `src/scene/families.js`: variantes `vortex`, `lineLattice`, `lightning`,
   `datamosh`, `bioweb` y catálogo `NOCTURNE_CATALOG`.
 - `src/scene/curated.js`: pack curado de diez escenas Nocturne.

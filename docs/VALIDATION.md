@@ -21,7 +21,7 @@ Versión validada: **0.9.0**
 
 | Comprobación | Resultado |
 |---|---|
-| Catálogo en la UI | 8 efectos Nocturne / 23 en código |
+| Catálogo en la UI | 9 efectos Nocturne / 24 en código |
 | WebGL 2 | disponible |
 | `fluidFields` | renderiza, `1152×648`, perfil high |
 | `organicStructures` | renderiza y completa el cross-fade |
@@ -86,7 +86,7 @@ corre a 1–3 fps; la validación de detección/tempo se hizo con ticks determin
 
 | Comprobación | Resultado |
 |---|---|
-| UI studio en desktop 1440×900 | 8 efectos Nocturne, panel por tabs, dock, transporte y top bar |
+| UI studio en desktop 1440×900 | 9 efectos Nocturne, panel por tabs, dock, transporte y top bar |
 | Auto-hide de interfaz | oculta topbar/panel/transporte/dock a los 4.2 s |
 | Revelar interfaz | pointermove / H la restauran |
 | Modo inmersivo | canvas a pantalla completa sin chrome |

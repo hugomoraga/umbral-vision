@@ -73,6 +73,18 @@ respuesta al audio.
 - **THEN** el motor dibuja un estallido radial con núcleo brillante y el sampler
   puede generar escenas con esa variante
 
+### Requirement: Variante arcs
+
+Kinetic Geometry SHALL incluir una variante `arcs` implementada como efecto GPU
+de arcos espirales. MUST combinar al menos dos escalas de arcos con torsión y
+respuesta al audio.
+
+#### Scenario: Generar arcs
+
+- **WHEN** se genera o selecciona `kineticGeometry/arcs`
+- **THEN** el motor dibuja arcos espirales concéntricos y el sampler puede
+  generar escenas con esa variante
+
 ### Requirement: Catálogo y pack curado Nocturne
 
 La UI SHALL exponer sólo el catálogo Nocturne (familias y variantes del lenguaje

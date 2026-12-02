@@ -44,6 +44,10 @@ export const CURATED_NOCTURNE_SCENES = Object.freeze([
     density: 0.7, spread: 0.6, speed: 0.8, hue: 0.66, saturation: 0.7,
     glow: 1.3, bloom: 0.9, exposure: 1, audio: 1
   }),
+  curated('arcs', 'Arcos Nocturne', 'arcs', 'arcs', 13, {
+    density: 0.7, twist: 0.8, speed: 0.7, hue: 0.66, saturation: 0.7,
+    glow: 1.25, bloom: 0.9, exposure: 1, audio: 1
+  }),
   curated('lightning', 'Relámpago', 'lightning', 'lightning', 4, {
     branches: 6, depth: 7, spread: 0.8, complexity: 0.7, speed: 0.8,
     lineWidth: 1, hue: 0.72, saturation: 0.65, glow: 1.2,

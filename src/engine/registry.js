@@ -13,6 +13,7 @@ import { LineLattice, LINE_LATTICE_SCHEMA } from './effects/LineLattice.js';
 import { Lightning, LIGHTNING_SCHEMA } from './effects/Lightning.js';
 import { Bioweb, BIOWEB_SCHEMA } from './effects/Bioweb.js';
 import { Burst, BURST_SCHEMA } from './effects/Burst.js';
+import { Arcs, ARCS_SCHEMA } from './effects/Arcs.js';
 
 /**
  * Preview 2D aproximada para thumbnails de la UI (no usa WebGL).
@@ -342,6 +343,14 @@ export const ENGINE_EFFECTS = {
     create: (renderer, params) => new Burst(renderer, params),
     preview: drawMathPreview,
     thumbnail: './assets/thumbs/burst.jpg'
+  },
+  arcs: {
+    label: 'Arcs',
+    family: 'kinetic',
+    schema: ARCS_SCHEMA,
+    create: (renderer, params) => new Arcs(renderer, params),
+    preview: drawTemporalPreview,
+    thumbnail: './assets/thumbs/arcs.jpg'
   }
 };
 
