@@ -45,6 +45,7 @@ const ENGINE_PREVIEWS = {};
 for (const [name, entry] of Object.entries(ENGINE_EFFECTS)) {
   const factory = () => ({ draw: () => {} });
   factory.preview = entry.preview;
+  factory.thumbnail = entry.thumbnail;
   factory.isEngine = true;
   factory.label = entry.label;
   ENGINE_PREVIEWS[name] = factory;

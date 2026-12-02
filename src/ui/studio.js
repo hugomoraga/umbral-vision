@@ -135,6 +135,7 @@ function buildRegistry() {
   for (const [name, entry] of Object.entries(ENGINE_EFFECTS)) {
     const factory = () => ({ draw: () => {} });
     factory.preview = entry.preview;
+    factory.thumbnail = entry.thumbnail;
     factory.isEngine = true;
     factory.label = entry.label;
     previews[name] = factory;
@@ -174,8 +175,8 @@ export function mountStudioUI() {
 
   let storedTransition = 'auto';
   try { storedTransition = localStorage.getItem(TRANSITION_KEY) || 'auto'; } catch { /* noop */ }
-  let storedStyle = 'natural';
-  try { storedStyle = localStorage.getItem(STYLE_KEY) || 'natural'; } catch { /* noop */ }
+  let storedStyle = 'nocturne';
+  try { storedStyle = localStorage.getItem(STYLE_KEY) || 'nocturne'; } catch { /* noop */ }
   const state = {
     current: initial,
     interval: shareParams.interval || Number(localStorage.getItem(INTERVAL_KEY)) || 10,

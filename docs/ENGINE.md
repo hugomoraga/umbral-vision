@@ -438,6 +438,11 @@ sean Nocturne o que usen efectos fuera del catálogo en
 curadas de forma idempotente. Así los presets viejos no vuelven a aparecer,
 pero no se pierden: quedan en la copia de seguridad.
 
+Los thumbnails del strip son capturas reales de 160×100 en
+`docs/assets/thumbs/` (una por efecto Nocturne). Si una imagen falta o falla,
+el componente cae al sketch 2D de respaldo. El estilo inicial para usuarios
+nuevos es Nocturne; Natural sigue disponible como experimento.
+
 Los 15 efectos p5 históricos siguen accesibles. Los marcados como `retire` o
 `merge` salen de la taxonomía principal y quedan bajo **Clásicos**; no se borra
 código ni se rompen presets o enlaces.

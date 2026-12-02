@@ -101,6 +101,26 @@ export function createThumbnails(container, effects, onSelect, options = {}) {
         } catch { /* preview opcional */ }
       }
     }
+
+    // Thumbnail real: captura Nocturne pregenerada. Si carga, reemplaza el
+    // sketch 2D; si falla, queda el preview de respaldo.
+    const thumbnail = effects[name]?.thumbnail;
+    if (previewEl && thumbnail) {
+      const ctx = previewEl.getContext('2d');
+      const img = document.createElement('img');
+      img.onload = () => {
+        if (!ctx) return;
+        const size = previewEl.width;
+        const scale = Math.max(size / img.width, size / img.height);
+        const w = img.width * scale;
+        const h = img.height * scale;
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = '#04040a';
+        ctx.fillRect(0, 0, size, size);
+        ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+      };
+      img.src = thumbnail;
+    }
   }
 
   let liveStop = null;
@@ -112,6 +132,7 @@ export function createThumbnails(container, effects, onSelect, options = {}) {
     const { preview } = buttons.get(name) || {};
     const entry = effects[name];
     if (!preview || !entry) return;
+    if (entry.thumbnail) return;
 
     // Efectos GPU: preview 2D liviana provista por el registro del motor.
     if (typeof entry.preview === 'function') {

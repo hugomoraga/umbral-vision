@@ -31,6 +31,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Limpieza de presets viejos**: al primer arranque del pack, los presets fuera
   del estilo se archivan en `umbral-vision:presets:backup` y se quitan de la
   lista visible.
+- **Thumbnails reales Nocturne**: capturas 160×100 de los siete efectos en
+  `docs/assets/thumbs/`; el strip usa la imagen real y cae al sketch 2D si la
+  imagen no carga. Fluid Fields ya no se ve como un anillo cian.
+- **Nocturne por defecto**: los usuarios nuevos arrancan en estilo Nocturne;
+  Natural sigue disponible en el selector.
 - **Thumbnails automáticos del historial**: captura del canvas visible
   (JPEG 160×100), asociación a la entrada y persistencia en IndexedDB.
 - **Hidratación al recargar**: los thumbnails persistidos se recuperan de forma
