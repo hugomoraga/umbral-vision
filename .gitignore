@@ -6,3 +6,6 @@ coverage/
 .vscode/
 .idea/
 .agents/
+
+# Local headless/GPU helper scripts
+scripts/
