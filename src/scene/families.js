@@ -11,6 +11,7 @@ export const AUDIT_DECISIONS = Object.freeze(['keep', 'merge', 'refactor', 'reti
 export const EFFECT_AUDIT = Object.freeze({
   fluidFields: { decision: 'keep', family: 'fluidFields', variant: 'membrane', classic: false, reason: 'Técnica GPU propia y buena base de variantes.' },
   lineLattice: { decision: 'keep', family: 'kineticGeometry', variant: 'lineLattice', classic: false, reason: 'Líneas finas aditivas para mandalas y retículas Nocturne.' },
+  lightning: { decision: 'keep', family: 'fractalGrowth', variant: 'lightning', classic: false, reason: 'Árbol fractal de ramas eléctricas para el lenguaje Nocturne.' },
   organicStructures: { decision: 'keep', family: 'organicStructures', variant: 'knot', classic: false, reason: 'Mesh 3D con Fresnel y silueta propia.' },
   mathematicalForms: { decision: 'keep', family: 'mathematicalForms', variant: 'mandelbulb', classic: false, reason: 'Raymarch + SDF con alto techo visual.' },
   temporalVeil: { decision: 'refactor', family: 'temporalSystems', variant: 'veil', classic: false, reason: 'Base del feedback global y de la familia temporal.' },
@@ -138,7 +139,7 @@ export const FAMILIES = Object.freeze({
       glitch: variant('Árbol Glitch', 'fractalGlitch', { growth: 'recursive-tree', motif: 'glitch' }, true),
       coral: variant('Coral', 'biomech', { growth: 'radial', motif: 'coral' }, true),
       tendril: variant('Tendril', 'biomech', { growth: 'radial', motif: 'tendrils' }, true),
-      lightning: variant('Relámpago', 'fractal', { growth: 'recursive-lightning', motif: 'branches' })
+      lightning: variant('Relámpago', 'lightning', { growth: 'recursive-lightning', motif: 'branches', topology: 'fractal-tree' }, true)
     }
   },
   classics: {

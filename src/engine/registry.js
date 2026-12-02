@@ -10,6 +10,7 @@ import { OrganicStructures, ORGANIC_SCHEMA } from './effects/OrganicStructures.j
 import { MathematicalForms, MATH_SCHEMA } from './effects/MathematicalForms.js';
 import { TemporalVeil, TEMPORAL_SCHEMA } from './effects/TemporalVeil.js';
 import { LineLattice, LINE_LATTICE_SCHEMA } from './effects/LineLattice.js';
+import { Lightning, LIGHTNING_SCHEMA } from './effects/Lightning.js';
 
 /**
  * Preview 2D aproximada para thumbnails de la UI (no usa WebGL).
@@ -157,6 +158,50 @@ export function drawLatticePreview(ctx, width, height, time) {
   ctx.globalCompositeOperation = 'source-over';
 }
 
+export function drawLightningPreview(ctx, width, height, time) {
+  ctx.fillStyle = '#04040a';
+  ctx.fillRect(0, 0, width, height);
+  const cx = width / 2;
+  const cy = height / 2;
+  const maxR = Math.min(width, height) * 0.44;
+
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineCap = 'round';
+
+  const branch = (x, y, angle, length, depth, widthPx, seed) => {
+    const steps = 3;
+    let px = x;
+    let py = y;
+    let a = angle;
+    for (let s = 0; s < steps; s++) {
+      const wobble = Math.sin(seed * 3.7 + s * 2.1 + time * 0.4) * 0.35;
+      a += wobble;
+      const nx = px + Math.cos(a) * (length / steps);
+      const ny = py + Math.sin(a) * (length / steps);
+      ctx.strokeStyle = `rgba(226, 218, 255, ${0.28 + (depth / 8) * 0.55})`;
+      ctx.lineWidth = widthPx;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(nx, ny);
+      ctx.stroke();
+      px = nx;
+      py = ny;
+    }
+    if (depth <= 0) return;
+    for (let c = -1; c <= 1; c += 2) {
+      branch(px, py, a + c * (0.28 + Math.abs(Math.sin(seed + c)) * 0.2),
+        length * 0.68, depth - 1, Math.max(0.5, widthPx * 0.62), seed + c * 1.7);
+    }
+  };
+
+  for (let i = 0; i < 4; i++) {
+    const angle = (i / 4) * Math.PI * 2 + time * 0.02;
+    branch(cx, cy, angle, maxR * 0.45, 4, 1.6, i + 1);
+  }
+
+  ctx.globalCompositeOperation = 'source-over';
+}
+
 export const ENGINE_EFFECTS = {
   fluidFields: {
     label: 'Fluid Fields',
@@ -192,6 +237,13 @@ export const ENGINE_EFFECTS = {
     schema: LINE_LATTICE_SCHEMA,
     create: (renderer, params) => new LineLattice(renderer, params),
     preview: drawLatticePreview
+  },
+  lightning: {
+    label: 'Lightning',
+    family: 'fractal',
+    schema: LIGHTNING_SCHEMA,
+    create: (renderer, params) => new Lightning(renderer, params),
+    preview: drawLightningPreview
   }
 };
 

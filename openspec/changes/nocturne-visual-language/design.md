@@ -82,7 +82,10 @@ La variante se marca implementada y se agrega a la familia. El look fino se comp
   píxeles. El fragment usa núcleo con antialias analítico + halo; el post
   Nocturne aporta bloom y duotono. `feedbackCap` limita el arrastre para no
   perder la línea.
-- **Fase 3 — lightning**: branching recursivo con ruido/glow o ridged FBM.
+- **Fase 3 — lightning (implementada)**: árbol recursivo con raíces, zigzag y
+  ramas laterales; grosor por profundidad; jitter coherente por posición en el
+  vertex shader y pulso de energía en el fragment. Blending `MAX` para que las
+  bifurcaciones no sumen blancos.
 - **Fase 4 — datamosh**: feedback con UV cuantizada en bloques y desplazamiento por ruido/audio.
 - **Fase 5 — bioweb**: Voronoi/cellular noise con bordes finos y filamentos.
 - **Fase 6 — pack Nocturne**: presets curados de todas las variantes.
@@ -97,4 +100,6 @@ Las variantes futuras se declaran en `families.js` con `implemented:false` para 
 - **Vortex con partículas finas** → la densidad efectiva depende del perfil; usar `particleSize` y bloom.
 - **Líneas finas + feedback** → `lineLattice` declara `feedbackCap` y usa
   antialias analítico; sin eso, Nocturne disuelve la retícula.
+- **Blending aditivo en ramas densas** → `lightning` usa `gl.MAX`; con `FUNC_ADD`
+  las bifurcaciones se convierten en blobs blancos.
 - **Roadmap no implementado** → variantes planificadas deshabilitadas y specs/tareas pendientes.

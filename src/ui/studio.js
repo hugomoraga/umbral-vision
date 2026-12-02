@@ -51,7 +51,7 @@ import { createIcon } from './icons.js';
 
 const ORDER = [
   'fluidFields', 'organicStructures', 'mathematicalForms', 'temporalVeil',
-  'tunnel', 'spiral', 'mandala', 'lineLattice', 'particles', 'waves', 'fractal',
+  'tunnel', 'spiral', 'mandala', 'lineLattice', 'particles', 'waves', 'fractal', 'lightning',
   'matrix', 'glitch', 'melt', 'fractalGlitch', 'waveGlitch',
   'sacredGeometry', 'biomech', 'dune', 'yinYang'
 ];
@@ -68,6 +68,7 @@ const SHORT_LABELS = {
   particles: 'Partículas',
   waves: 'Olas',
   fractal: 'Árbol',
+  lightning: 'Rayo',
   matrix: 'Matrix',
   glitch: 'Glitch',
   melt: 'Melt',
@@ -91,6 +92,7 @@ const META = {
   particles: ['Partículas', 'Campo de partículas reactivas.', 'Clásico p5'],
   waves: ['Olas', 'Ondas de frecuencia sobre el plano.', 'Clásico p5'],
   fractal: ['Árbol fractal', 'Recursión ramificada.', 'Clásico p5'],
+  lightning: ['Relámpago', 'Árbol fractal de ramas eléctricas con glow.', 'Fractal Growth'],
   matrix: ['Matrix', 'Lluvia de caracteres.', 'Clásico p5'],
   glitch: ['Glitch', 'Ruido, bandas y desplazamiento digital.', 'Clásico p5'],
   melt: ['Melt', 'Deriva y goteo vertical.', 'Clásico p5'],
@@ -346,11 +348,19 @@ export function mountStudioUI() {
         return;
       }
       const current = safeScene();
-      applyScene(createScene({
-        ...(current || {}),
-        effect: resolved.effect,
-        variant: variantId
-      }), { transitionMs: 'auto' });
+      // Cambiar de efecto reinicia sus parámetros a los defaults del efecto
+      // nuevo; conserva seed, paleta y post. Cambiar de variante dentro del
+      // mismo efecto mantiene los parámetros.
+      const next = current && current.effect === resolved.effect
+        ? createScene({ ...current, variant: variantId })
+        : createScene({
+            effect: resolved.effect,
+            variant: variantId,
+            seed: current?.seed,
+            palette: current?.palette,
+            post: current?.post
+          });
+      applyScene(next, { transitionMs: 'auto' });
     },
     onModeChange: (mode) => {
       playlist.setMode(mode);

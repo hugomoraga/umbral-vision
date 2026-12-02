@@ -18,8 +18,11 @@ Para acercarnos hay que agregar una capa de estilo global (duotono Nocturne + po
   - Efecto GPU `lineLattice` en Kinetic Geometry: flor de la vida, retícula
     hexagonal y mándala de líneas finas aditivas con antialias y glow.
   - Techo de feedback por efecto para que Nocturne no disuelva la geometría.
+- **Fase 3 — Lightning**
+  - Efecto GPU `lightning` en Fractal Growth: árbol recursivo con ramas
+    laterales, jitter coherente y pulso de energía.
+  - Blending MAX para que las bifurcaciones no se saturen en blanco.
 - **Roadmap posterior** (especificado, variantes declaradas como `planned` y deshabilitadas):
-  - `lightning` (Fractal Growth): ramas recursivas con ruido y glow.
   - `datamosh` (Temporal Systems): desplazamiento de bloques sobre feedback.
   - `bioweb` (Organic Structures): red celular/Voronoi con filamentos.
 - **No BREAKING**: escenas y presets sin estilo siguen en `Natural`.
@@ -43,6 +46,8 @@ Para acercarnos hay que agregar una capa de estilo global (duotono Nocturne + po
 - `src/engine/effects/FluidFields.js`: variante `vortex`.
 - `src/engine/effects/LineLattice.js`, `src/engine/math/latticeGeometry.js`,
   `src/engine/shaders/lattice.js`: efecto `lineLattice`.
-- `src/scene/families.js`: variantes `vortex` y `lineLattice`.
+- `src/engine/effects/Lightning.js`, `src/engine/math/lightningGeometry.js`,
+  `src/engine/shaders/lightning.js`: efecto `lightning`.
+- `src/scene/families.js`: variantes `vortex`, `lineLattice` y `lightning`.
 - `src/ui/sceneControls.js` y `src/ui/studio.js`: selector de estilo.
 - Tests y `docs/ENGINE.md`, `CHANGELOG.md`.

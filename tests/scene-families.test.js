@@ -27,9 +27,9 @@ describe('family catalog', () => {
     }
   });
 
-  it('audita los 20 efectos con una decisión válida', () => {
+  it('audita los 21 efectos con una decisión válida', () => {
     const effects = Object.keys(EFFECT_AUDIT);
-    expect(effects).toHaveLength(20);
+    expect(effects).toHaveLength(21);
     for (const effect of effects) {
       const audit = getAudit(effect);
       expect(AUDIT_DECISIONS).toContain(audit.decision);
@@ -44,7 +44,7 @@ describe('family catalog', () => {
       const implemented = Object.values(family.variants).filter((v) => v.implemented !== false);
       expect(implemented.length).toBeGreaterThan(0);
     }
-    const planned = new Set(['lightning', 'datamosh', 'bioweb']);
+    const planned = new Set(['datamosh', 'bioweb']);
     for (const family of listFamilies({ includeClassics: false })) {
       const pending = Object.entries(family.variants)
         .filter(([, v]) => v.implemented === false)
@@ -74,6 +74,7 @@ describe('family catalog', () => {
   it('asigna variante por defecto a un efecto', () => {
     expect(getDefaultVariantForEffect('tunnel')).toBe('tunnel');
     expect(getDefaultVariantForEffect('lineLattice')).toBe('lineLattice');
+    expect(getDefaultVariantForEffect('lightning')).toBe('lightning');
     expect(getDefaultVariant('fluidFields')).toBe('membrane');
     expect(getVariant('fluidFields', 'torus').structural.topology).toBe('torus');
   });

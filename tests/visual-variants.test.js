@@ -6,6 +6,8 @@ import { MATH_FRAG } from '../src/engine/shaders/mathematical.js';
 import { TEMPORAL_FRAG } from '../src/engine/shaders/temporal.js';
 import { LATTICE_FRAG, LATTICE_VERT } from '../src/engine/shaders/lattice.js';
 import { createLatticeGeometry, LATTICE_PATTERNS } from '../src/engine/math/latticeGeometry.js';
+import { createLightningGeometry } from '../src/engine/math/lightningGeometry.js';
+import { LIGHTNING_FRAG, LIGHTNING_VERT } from '../src/engine/shaders/lightning.js';
 
 function signature(data) {
   let sum = 0;
@@ -74,8 +76,15 @@ describe('GPU variant coverage', () => {
     expect(validateSample(scene), 'kineticGeometry/lineLattice').toEqual([]);
   });
 
+  it('el sampler puede generar lightning', () => {
+    const scene = sampleScene({ familyId: 'fractalGrowth', variantId: 'lightning', seed: 23 });
+    expect(scene.variant).toBe('lightning');
+    expect(scene.effect).toBe('lightning');
+    expect(validateSample(scene), 'fractalGrowth/lightning').toEqual([]);
+  });
+
   it('el sampler no elige variantes planificadas', () => {
-    const planned = new Set(['lightning', 'datamosh', 'bioweb']);
+    const planned = new Set(['datamosh', 'bioweb']);
     for (let seed = 0; seed < 80; seed++) {
       const scene = sampleScene({ seed });
       expect(planned.has(scene.variant), `seed ${seed}: ${scene.variant}`).toBe(false);
@@ -131,5 +140,35 @@ describe('Line Lattice geometry', () => {
     expect(LATTICE_FRAG).toContain('uReveal');
     expect(LATTICE_FRAG).toContain('halo');
     expect(LATTICE_FRAG).toContain('uIntensity');
+  });
+});
+
+
+describe('Lightning geometry', () => {
+  it('genera un árbol determinista y finito', () => {
+    const a = createLightningGeometry({ branches: 5, depth: 7, spread: 0.75, complexity: 0.65, seed: 9 });
+    const b = createLightningGeometry({ branches: 5, depth: 7, spread: 0.75, complexity: 0.65, seed: 9 });
+    expect(a.lineCount).toBeGreaterThan(1000);
+    expect(a.positions).toEqual(b.positions);
+    expect(a.params.length).toBe(a.lineCount);
+    expect(a.orders[a.lineCount - 1]).toBeLessThanOrEqual(1);
+    expect(a.radius).toBeCloseTo(0.94, 3);
+    for (let i = 0; i < a.positions.length; i++) {
+      expect(Number.isFinite(a.positions[i])).toBe(true);
+    }
+  });
+
+  it('más profundidad produce más ramas', () => {
+    const shallow = createLightningGeometry({ depth: 4, seed: 3 });
+    const deep = createLightningGeometry({ depth: 8, seed: 3 });
+    expect(deep.lineCount).toBeGreaterThan(shallow.lineCount);
+  });
+
+  it('el shader usa jitter coherente y pulso de energía', () => {
+    expect(LIGHTNING_VERT).toContain('crackle');
+    expect(LIGHTNING_VERT).toContain('aParam');
+    expect(LIGHTNING_FRAG).toContain('pulse');
+    expect(LIGHTNING_FRAG).toContain('uReveal');
+    expect(LIGHTNING_FRAG).toContain('uIntensity');
   });
 });

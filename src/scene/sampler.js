@@ -109,6 +109,23 @@ export const SAMPLER_SPECS = Object.freeze({
       exposure: { min: 0.6, max: 1.5, default: 1, sigma: 0.16 },
       audio: { min: 0.6, max: 1, default: 1, sigma: 0.08 }
     }
+  },
+  fractalGrowth: {
+    variants: ['tree', 'glitch', 'coral', 'tendril', 'lightning'],
+    params: {
+      branches: { min: 3, max: 8, default: 6, sigma: 1.4 },
+      depth: { min: 4, max: 8, default: 7, sigma: 1.2 },
+      spread: { min: 0.3, max: 1.4, default: 0.8, sigma: 0.2 },
+      complexity: { min: 0.2, max: 1, default: 0.7, sigma: 0.16 },
+      speed: { min: 0.4, max: 2, default: 1, sigma: 0.2 },
+      lineWidth: { min: 0.5, max: 2.2, default: 1.0, sigma: 0.28 },
+      hue: { min: 0, max: 1, default: 0.72, sigma: 0.14 },
+      saturation: { min: 0.25, max: 1, default: 0.65, sigma: 0.14 },
+      glow: { min: 0.5, max: 2.4, default: 1.2, sigma: 0.3 },
+      bloom: { min: 0.3, max: 1.8, default: 0.9, sigma: 0.24 },
+      exposure: { min: 0.6, max: 1.5, default: 1, sigma: 0.16 },
+      audio: { min: 0.6, max: 1, default: 1, sigma: 0.08 }
+    }
   }
 });
 

@@ -2,8 +2,8 @@
 
 Estado: **Slices 1–7 + studio UI + motor de audio con kick/tempo (v0.9)**.
 Cuatro familias GPU (**Fluid Fields**, **Organic Structures**, **Mathematical Forms**,
-**Temporal Systems**) más **Line Lattice** en Kinetic Geometry. Los 15 efectos p5
-siguen funcionando sin cambios.
+**Temporal Systems**) más **Line Lattice** en Kinetic Geometry y **Lightning** en
+Fractal Growth. Los 15 efectos p5 siguen funcionando sin cambios.
 
 ![Studio](media/studio.png)
 
@@ -50,15 +50,18 @@ src/engine/
     MathematicalForms.js   Mandelbulb raymarched
     TemporalVeil.js        feedback de framebuffer
     LineLattice.js         líneas finas instanciadas (flor/retícula/mándala)
+    Lightning.js           árbol fractal de ramas eléctricas
   shaders/
     organic.js             vertex displacement + Fresnel/venas
     mathematical.js        SDF + ray marching
     temporal.js            acumulación / estelas
     lattice.js             quads de línea + núcleo/halo + antialias
+    lightning.js           jitter coherente + pulso de energía
   math/
     mat4.js                perspective/lookAt/multiply
     organicGeometry.js     torus knot procedural (testeable)
     latticeGeometry.js     segmentos de flor/retícula/mándala (testeable)
+    lightningGeometry.js   árbol fractal recursivo (testeable)
     random.js              mulberry32 + hash determinista
   core/Mesh.js             VAO/VBO indexado
 ```
@@ -148,6 +151,7 @@ El mismo efecto con `hue: 0.035`, `seed: 47`:
 | `mathematicalForms` | Mathematical Forms | Mandelbulb raymarched, SDF, gradiente, oclusión |
 | `temporalVeil` | Temporal Systems | ping-pong de framebuffer, acumulación, estelas |
 | `lineLattice` | Kinetic Geometry | segmentos instanciados, antialias analítico, glow aditivo |
+| `lightning` | Fractal Growth | árbol fractal recursivo, jitter coherente, MAX blending |
 
 ### Organic Structures
 
@@ -242,7 +246,9 @@ Todos los valores abstractos viven en el JSON:
     "fluidFields": { "kick": 1, "body": 0.7, "mid": 0.9, "high": 1 },
     "organicStructures": { "kick": 1, "body": 0.8, "mid": 1, "high": 1 },
     "mathematicalForms": { "kick": 1, "body": 0.5, "mid": 0.8, "high": 0.8 },
-    "temporalVeil": { "kick": 1, "body": 0.6, "mid": 0.9, "high": 0.8 }
+    "temporalVeil": { "kick": 1, "body": 0.6, "mid": 0.9, "high": 0.8 },
+    "lineLattice": { "kick": 0.8, "body": 0.6, "mid": 0.9, "high": 1.2 },
+    "lightning": { "kick": 1.2, "body": 0.5, "mid": 1.0, "high": 1.3 }
   }
 }
 ```
@@ -318,11 +324,11 @@ la instancia. Catálogo en `src/scene/families.js`.
 | Temporal Systems | `veil`, `echo`, `smear`, `tunnel` |
 | Kinetic Geometry | `tunnel`, `spiral`, `mandala`, `sacred`, `flower`, `lineLattice` |
 | Waves & Fields | `waves`, `glitch`, `dunes`, `interference` |
-| Fractal Growth | `tree`, `glitch`, `coral`, `tendril` |
+| Fractal Growth | `tree`, `glitch`, `coral`, `tendril`, `lightning` |
 | Clásicos | `matrix`, `glitch`, `melt`, `yinYang` |
 
 Todas las variantes declaradas están implementadas y disponibles en el sampler,
-salvo las del roadmap Nocturne (`lightning`, `datamosh`, `bioweb`), que aparecen
+salvo las del roadmap Nocturne (`datamosh`, `bioweb`), que aparecen
 deshabilitadas como “próx.”.
 En GPU, Fluid cambia la geometría inicial de partículas, Organic cambia el
 mesh, Math y Temporal cambian branches del shader. En p5, la variante viaja en
@@ -361,10 +367,24 @@ feedback, el engine limita el arrastre para que la geometría no se disuelva en
 una nube. El reveal inicial dibuja las líneas en orden; `density` descarta
 líneas al azar para conservar el círculo exterior.
 
+### Lightning (Fase 3)
+
+`lightning` es un efecto GPU de Fractal Growth. `lightningGeometry.js` genera un
+árbol recursivo: varias raíces, tronco con zigzag y ramas laterales irregulares
+que se subdividen hasta la profundidad elegida. Cada segmento se dibuja como un
+quad instanciado, con grosor decreciente hacia las puntas. El vertex shader
+aplica un jitter coherente por posición (los extremos compartidos se mueven
+juntos, las ramas no se cortan) y el fragment suma un pulso de energía que
+recorre el árbol.
+
+El render usa `gl.MAX` en vez de blending aditivo: así las bifurcaciones no se
+suman hasta formar un blob blanco. El Nocturne lo tiñe de lila/blanco y el
+`feedbackCap: 0.1` evita que el arrastre lo convierta en humo.
+
 ### Roadmap Nocturne
 
 - Fase 2 (implementada): `lineLattice` (mandalas/geometría de líneas aditivas).
-- Fase 3: `lightning` (ramas recursivas con glow).
+- Fase 3 (implementada): `lightning` (ramas recursivas con glow).
 - Fase 4: `datamosh` (bloques desplazados sobre feedback).
 - Fase 5: `bioweb` (red celular/Voronoi con filamentos).
 - Fase 6: pack curado Nocturne.

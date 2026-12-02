@@ -92,6 +92,18 @@
       "body": 0.6,
       "mid": 0.9,
       "high": 0.8
+    },
+    "lineLattice": {
+      "kick": 0.8,
+      "body": 0.6,
+      "mid": 0.9,
+      "high": 1.2
+    },
+    "lightning": {
+      "kick": 1.2,
+      "body": 0.5,
+      "mid": 1.0,
+      "high": 1.3
     }
   }
 }
