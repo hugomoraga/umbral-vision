@@ -7,6 +7,7 @@ import { TEMPORAL_FRAG } from '../src/engine/shaders/temporal.js';
 import { LATTICE_FRAG, LATTICE_VERT } from '../src/engine/shaders/lattice.js';
 import { createLatticeGeometry, LATTICE_PATTERNS } from '../src/engine/math/latticeGeometry.js';
 import { createLightningGeometry } from '../src/engine/math/lightningGeometry.js';
+import { BIOWEB_FRAG } from '../src/engine/shaders/bioweb.js';
 import { LIGHTNING_FRAG, LIGHTNING_VERT } from '../src/engine/shaders/lightning.js';
 
 function signature(data) {
@@ -54,7 +55,7 @@ describe('Fluid Fields variants', () => {
 describe('GPU variant coverage', () => {
   const gpuVariants = {
     fluidFields: ['membrane', 'torus', 'ribbon', 'smoke', 'swarm', 'vortex'],
-    organicStructures: ['knot', 'cell', 'coral', 'biomech'],
+    organicStructures: ['knot', 'cell', 'coral', 'biomech', 'bioweb'],
     mathematicalForms: ['mandelbulb', 'knot', 'lattice', 'orb'],
     temporalSystems: ['veil', 'echo', 'smear', 'tunnel', 'datamosh']
   };
@@ -90,8 +91,15 @@ describe('GPU variant coverage', () => {
     expect(validateSample(scene), 'temporalSystems/datamosh').toEqual([]);
   });
 
+  it('el sampler puede generar bioweb', () => {
+    const scene = sampleScene({ familyId: 'organicStructures', variantId: 'bioweb', seed: 37 });
+    expect(scene.variant).toBe('bioweb');
+    expect(scene.effect).toBe('bioweb');
+    expect(validateSample(scene), 'organicStructures/bioweb').toEqual([]);
+  });
+
   it('el sampler no elige variantes planificadas', () => {
-    const planned = new Set(['bioweb']);
+    const planned = new Set();
     for (let seed = 0; seed < 80; seed++) {
       const scene = sampleScene({ seed });
       expect(planned.has(scene.variant), `seed ${seed}: ${scene.variant}`).toBe(false);
@@ -179,5 +187,16 @@ describe('Lightning geometry', () => {
     expect(LIGHTNING_FRAG).toContain('pulse');
     expect(LIGHTNING_FRAG).toContain('uReveal');
     expect(LIGHTNING_FRAG).toContain('uIntensity');
+  });
+});
+
+
+describe('Bioweb shader', () => {
+  it('usa dos escalas de Voronoi, máscara y filamentos', () => {
+    expect(BIOWEB_FRAG).toContain('voronoiDist');
+    expect(BIOWEB_FRAG).toContain('cellA');
+    expect(BIOWEB_FRAG).toContain('filaments');
+    expect(BIOWEB_FRAG).toContain('uFilament');
+    expect(BIOWEB_FRAG).toContain('fbm3');
   });
 });

@@ -49,11 +49,23 @@ lila/blanco.
 - **THEN** el motor muestra bandas de bloques desplazados con scanlines y el
   sampler puede generar escenas con esa variante
 
-### Requirement: Variantes Nocturne planificadas
+### Requirement: Variante bioweb
 
-El catálogo SHALL declarar la variante `bioweb` como planificada, visible en la
-UI pero deshabilitada. El sampler MUST NOT generarla hasta que se marque como
-implementada.
+Organic Structures SHALL incluir una variante `bioweb` implementada como efecto
+GPU de red celular. La variante MUST combinar al menos dos escalas de Voronoi,
+bordes luminosos y filamentos, con una máscara orgánica que abra huecos negros.
+
+#### Scenario: Generar bioweb
+
+- **WHEN** se genera o selecciona `organicStructures/bioweb`
+- **THEN** el motor muestra una red de células y filamentos y el sampler puede
+  generar escenas con esa variante
+
+### Requirement: Roadmap Nocturne completo
+
+Las variantes del roadmap (`vortex`, `lineLattice`, `lightning`, `datamosh` y
+`bioweb`) SHALL estar implementadas y disponibles para el sampler. No MUST
+quedar variantes planificadas del roadmap.
 
 #### Scenario: Variante planificada en la UI
 

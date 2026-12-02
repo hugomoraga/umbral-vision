@@ -11,6 +11,7 @@ import { MathematicalForms, MATH_SCHEMA } from './effects/MathematicalForms.js';
 import { TemporalVeil, TEMPORAL_SCHEMA } from './effects/TemporalVeil.js';
 import { LineLattice, LINE_LATTICE_SCHEMA } from './effects/LineLattice.js';
 import { Lightning, LIGHTNING_SCHEMA } from './effects/Lightning.js';
+import { Bioweb, BIOWEB_SCHEMA } from './effects/Bioweb.js';
 
 /**
  * Preview 2D aproximada para thumbnails de la UI (no usa WebGL).
@@ -202,6 +203,57 @@ export function drawLightningPreview(ctx, width, height, time) {
   ctx.globalCompositeOperation = 'source-over';
 }
 
+export function drawBiowebPreview(ctx, width, height, time) {
+  ctx.fillStyle = '#04040a';
+  ctx.fillRect(0, 0, width, height);
+
+  const cols = 5;
+  const rows = 4;
+  const points = [];
+  for (let gy = 0; gy < rows; gy++) {
+    for (let gx = 0; gx < cols; gx++) {
+      const n = gy * cols + gx;
+      const jx = Math.sin(n * 12.9898 + time * 0.2) * 0.24;
+      const jy = Math.cos(n * 7.233 + time * 0.17) * 0.24;
+      points.push({
+        x: ((gx + 0.5 + jx) / cols) * width,
+        y: ((gy + 0.5 + jy) / rows) * height
+      });
+    }
+  }
+
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineCap = 'round';
+
+  for (let i = 0; i < points.length; i++) {
+    const p = points[i];
+    const neighbours = points
+      .map((q, j) => ({ q, j, d: (q.x - p.x) ** 2 + (q.y - p.y) ** 2 }))
+      .filter((entry) => entry.j !== i)
+      .sort((a, b) => a.d - b.d)
+      .slice(0, 3);
+
+    for (const { q, d } of neighbours) {
+      const alpha = 0.18 + 0.32 * Math.max(0, 1 - Math.sqrt(d) / (width * 0.45));
+      ctx.strokeStyle = `rgba(204, 194, 248, ${alpha})`;
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(q.x, q.y);
+      ctx.stroke();
+    }
+
+    const radius = Math.max(3, Math.min(width, height) * 0.075);
+    ctx.strokeStyle = 'rgba(232, 224, 255, 0.55)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  ctx.globalCompositeOperation = 'source-over';
+}
+
 export const ENGINE_EFFECTS = {
   fluidFields: {
     label: 'Fluid Fields',
@@ -244,6 +296,13 @@ export const ENGINE_EFFECTS = {
     schema: LIGHTNING_SCHEMA,
     create: (renderer, params) => new Lightning(renderer, params),
     preview: drawLightningPreview
+  },
+  bioweb: {
+    label: 'Bioweb',
+    family: 'organic',
+    schema: BIOWEB_SCHEMA,
+    create: (renderer, params) => new Bioweb(renderer, params),
+    preview: drawBiowebPreview
   }
 };
 

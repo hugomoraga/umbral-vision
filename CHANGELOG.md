@@ -21,8 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   blobs en las bifurcaciones.
 - **Datamosh (Fase 4)**: variante GPU de Temporal Veil con bloques desplazados,
   feedback pixelado, bandas activas, scanlines y contraste alto.
-- **Roadmap Nocturne**: `bioweb` declarada como planificada y deshabilitada en
-  la UI.
+- **Bioweb (Fase 5)**: efecto GPU `bioweb` de Organic Structures con Voronoi
+  doble, filamentos, máscara orgánica y respuesta al audio.
+- **Roadmap Nocturne completo**: `vortex`, `lineLattice`, `lightning`, `datamosh`
+  y `bioweb` implementadas.
 - **Thumbnails automáticos del historial**: captura del canvas visible
   (JPEG 160×100), asociación a la entrada y persistencia en IndexedDB.
 - **Hidratación al recargar**: los thumbnails persistidos se recuperan de forma
@@ -30,7 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Miniatura en la fila del historial** junto a nombre, origen y hora.
 - **Variantes completas por familia**:
   - Fluid Fields: `membrane`, `torus`, `ribbon`, `smoke`, `swarm`.
-  - Organic Structures: `knot`, `cell`, `coral`, `biomech` (geometrías propias).
+  - Organic Structures: `knot`, `cell`, `coral`, `biomech`, `bioweb`
+    (geometrías propias).
   - Mathematical Forms: `mandelbulb`, `knot`, `lattice`, `orb` (branches SDF).
   - Temporal Systems: `veil`, `echo`, `smear`, `tunnel`, `datamosh` (emisión y
     feedback).
@@ -48,7 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   validación, fingerprint determinista y codificación compacta para URLs.
 - **Catálogo de familias y auditoría** (`src/scene/families.js`): 7 familias +
   Clásicos, variantes estructurales y decisión `keep`/`merge`/`refactor`/`retire`
-  para los 21 efectos existentes.
+  para los 22 efectos existentes.
 - **Sampler, mutación y cruce** (`src/scene/sampler.js`) con restricciones por
   familia, PRNG determinista y linaje (`origin`/`parentId`).
 - **Playlist híbrida** (`src/scene/playlist.js`): modos curado/generativo/híbrido,

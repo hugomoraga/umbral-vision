@@ -12,6 +12,7 @@ export const EFFECT_AUDIT = Object.freeze({
   fluidFields: { decision: 'keep', family: 'fluidFields', variant: 'membrane', classic: false, reason: 'Técnica GPU propia y buena base de variantes.' },
   lineLattice: { decision: 'keep', family: 'kineticGeometry', variant: 'lineLattice', classic: false, reason: 'Líneas finas aditivas para mandalas y retículas Nocturne.' },
   lightning: { decision: 'keep', family: 'fractalGrowth', variant: 'lightning', classic: false, reason: 'Árbol fractal de ramas eléctricas para el lenguaje Nocturne.' },
+  bioweb: { decision: 'keep', family: 'organicStructures', variant: 'bioweb', classic: false, reason: 'Red celular Voronoi con filamentos finos.' },
   organicStructures: { decision: 'keep', family: 'organicStructures', variant: 'knot', classic: false, reason: 'Mesh 3D con Fresnel y silueta propia.' },
   mathematicalForms: { decision: 'keep', family: 'mathematicalForms', variant: 'mandelbulb', classic: false, reason: 'Raymarch + SDF con alto techo visual.' },
   temporalVeil: { decision: 'refactor', family: 'temporalSystems', variant: 'veil', classic: false, reason: 'Base del feedback global y de la familia temporal.' },
@@ -65,7 +66,7 @@ export const FAMILIES = Object.freeze({
       cell: variant('Célula', 'organicStructures', { topology: 'cell', shell: 'membrane' }, true),
       coral: variant('Coral', 'organicStructures', { topology: 'coral', shell: 'branched' }, true),
       biomech: variant('Biomech', 'organicStructures', { topology: 'biomech', shell: 'segmented' }, true),
-      bioweb: variant('Bioweb', 'organicStructures', { topology: 'cellular-web', shell: 'filaments' })
+      bioweb: variant('Bioweb', 'bioweb', { topology: 'cellular-web', shell: 'filaments' }, true)
     }
   },
   mathematicalForms: {

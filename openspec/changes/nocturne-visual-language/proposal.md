@@ -25,8 +25,11 @@ Para acercarnos hay que agregar una capa de estilo global (duotono Nocturne + po
 - **Fase 4 — Datamosh**
   - Variante `datamosh` de Temporal Veil: UV cuantizada en bloques, filas
     desplazadas, feedback pixelado y scanlines.
-- **Roadmap posterior** (especificado, variantes declaradas como `planned` y deshabilitadas):
-  - `bioweb` (Organic Structures): red celular/Voronoi con filamentos.
+- **Fase 5 — Bioweb**
+  - Efecto GPU `bioweb` en Organic Structures: Voronoi doble, filamentos y
+    máscara orgánica.
+  - Completar el roadmap Nocturne de variantes (el pack curado queda como
+    Fase 6).
 - **No BREAKING**: escenas y presets sin estilo siguen en `Natural`.
 
 ## Capabilities
@@ -51,7 +54,9 @@ Para acercarnos hay que agregar una capa de estilo global (duotono Nocturne + po
 - `src/engine/effects/Lightning.js`, `src/engine/math/lightningGeometry.js`,
   `src/engine/shaders/lightning.js`: efecto `lightning`.
 - `src/engine/shaders/temporal.js`: branch `uVariant == 4` para datamosh.
-- `src/scene/families.js`: variantes `vortex`, `lineLattice`, `lightning` y
-  `datamosh`.
+- `src/engine/effects/Bioweb.js`, `src/engine/shaders/bioweb.js`: efecto
+  `bioweb`.
+- `src/scene/families.js`: variantes `vortex`, `lineLattice`, `lightning`,
+  `datamosh` y `bioweb`.
 - `src/ui/sceneControls.js` y `src/ui/studio.js`: selector de estilo.
 - Tests y `docs/ENGINE.md`, `CHANGELOG.md`.

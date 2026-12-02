@@ -89,7 +89,9 @@ La variante se marca implementada y se agrega a la familia. El look fino se comp
 - **Fase 4 — datamosh (implementada)**: branch de Temporal Veil con UV
   cuantizada en bloques, desplazamiento de filas, muestreo pixelado del frame
   anterior y contraste duro para conservar negros y bloques lila/blanco.
-- **Fase 5 — bioweb**: Voronoi/cellular noise con bordes finos y filamentos.
+- **Fase 5 — bioweb (implementada)**: fullscreen shader con dos escalas de
+  Voronoi, distancia `F2 - F1` para los bordes, máscara orgánica y filamentos
+  de alta frecuencia. El audio mueve el warp y el glow.
 - **Fase 6 — pack Nocturne**: presets curados de todas las variantes.
 
 Las variantes futuras se declaran en `families.js` con `implemented:false` para que la UI las muestre deshabilitadas y el sampler no las elija.
@@ -106,4 +108,6 @@ Las variantes futuras se declaran en `families.js` con `implemented:false` para 
   las bifurcaciones se convierten en blobs blancos.
 - **Feedback que lava el datamosh** → decay reducido, muestreo pixelado y
   umbral de bloom más alto para conservar el contraste.
+- **Voronoi demasiado blando** → dos escalas + filamentos de alta frecuencia y
+  máscara de baja frecuencia para abrir huecos negros.
 - **Roadmap no implementado** → variantes planificadas deshabilitadas y specs/tareas pendientes.

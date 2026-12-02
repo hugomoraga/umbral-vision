@@ -53,7 +53,7 @@ const ORDER = [
   'fluidFields', 'organicStructures', 'mathematicalForms', 'temporalVeil',
   'tunnel', 'spiral', 'mandala', 'lineLattice', 'particles', 'waves', 'fractal', 'lightning',
   'matrix', 'glitch', 'melt', 'fractalGlitch', 'waveGlitch',
-  'sacredGeometry', 'biomech', 'dune', 'yinYang'
+  'sacredGeometry', 'biomech', 'bioweb', 'dune', 'yinYang'
 ];
 
 const SHORT_LABELS = {
@@ -76,6 +76,7 @@ const SHORT_LABELS = {
   waveGlitch: 'Olas Glitch',
   sacredGeometry: 'Geometría',
   biomech: 'Biomech',
+  bioweb: 'Bioweb',
   dune: 'Duna',
   yinYang: 'Yin Yang'
 };
@@ -100,6 +101,7 @@ const META = {
   waveGlitch: ['Olas Glitch', 'Ondas atravesadas por ruido.', 'Clásico p5'],
   sacredGeometry: ['Geometría Sagrada', 'Flor de la vida y patrones.', 'Clásico p5'],
   biomech: ['Biomech', 'Estructuras orgánicas y mecánicas.', 'Clásico p5'],
+  bioweb: ['Bioweb', 'Red celular Voronoi con filamentos.', 'Organic Structures'],
   dune: ['Duna', 'Dunas suaves en capas.', 'Clásico p5'],
   yinYang: ['Yin Yang', 'Dualidad en equilibrio.', 'Clásico p5']
 };

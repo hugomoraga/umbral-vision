@@ -29,5 +29,5 @@
 - [x] 5.1 `lineLattice`: mandalas/geometría de líneas aditivas finas.
 - [x] 5.2 `lightning`: ramas recursivas con ruido y glow.
 - [x] 5.3 `datamosh`: desplazamiento de bloques sobre feedback.
-- [ ] 5.4 `bioweb`: red celular/Voronoi con filamentos.
+- [x] 5.4 `bioweb`: red celular/Voronoi con filamentos.
 - [ ] 5.5 Pack curado Nocturne con presets de todas las variantes.

@@ -45,7 +45,7 @@ export const SAMPLER_SPECS = Object.freeze({
     }
   },
   organicStructures: {
-    variants: ['knot'],
+    variants: ['knot', 'cell', 'coral', 'biomech', 'bioweb'],
     params: {
       speed: { min: 0.6, max: 1.8, default: 1, sigma: 0.16 },
       amplitude: { min: 0.08, max: 0.6, default: 0.26, sigma: 0.09 },
@@ -57,7 +57,10 @@ export const SAMPLER_SPECS = Object.freeze({
       opacity: { min: 0.35, max: 1, default: 0.85, sigma: 0.12 },
       bloom: { min: 0.3, max: 1.8, default: 0.85, sigma: 0.22 },
       exposure: { min: 0.6, max: 1.5, default: 0.95, sigma: 0.16 },
-      audio: { min: 0.6, max: 1, default: 1, sigma: 0.08 }
+      audio: { min: 0.6, max: 1, default: 1, sigma: 0.08 },
+      scale: { min: 2.5, max: 10, default: 6.5, sigma: 1.6 },
+      warp: { min: 0, max: 1, default: 0.35, sigma: 0.16 },
+      filament: { min: 0, max: 1, default: 0.65, sigma: 0.18 }
     }
   },
   mathematicalForms: {

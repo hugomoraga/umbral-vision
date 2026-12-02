@@ -18,9 +18,9 @@ describe('API pública v0.4', () => {
     expect(uv.ENGINE_EFFECTS).toBe(ENGINE_EFFECTS);
   });
 
-  it('getAvailableEffects une los 15 efectos p5 y los 6 efectos GPU', () => {
+  it('getAvailableEffects une los 15 efectos p5 y los 7 efectos GPU', () => {
     const names = uv.getAvailableEffects();
-    expect(names).toHaveLength(21);
+    expect(names).toHaveLength(22);
     expect(names).toContain('fluidFields');
     expect(names).toContain('organicStructures');
     expect(names).toContain('mathematicalForms');
@@ -128,7 +128,7 @@ describe('thumbnails con catálogo unificado', () => {
     }
     document.body.appendChild(container);
     const thumbs = createThumbnails(container, all, () => {});
-    expect(thumbs.getNames()).toHaveLength(21);
+    expect(thumbs.getNames()).toHaveLength(22);
     const fluidButton = container.querySelector('[data-effect-name="fluidFields"]');
     expect(fluidButton).toBeTruthy();
     expect(fluidButton.getAttribute('aria-label')).toBe('Fluid Fields');

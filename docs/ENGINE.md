@@ -2,8 +2,9 @@
 
 Estado: **Slices 1–7 + studio UI + motor de audio con kick/tempo (v0.9)**.
 Cuatro familias GPU (**Fluid Fields**, **Organic Structures**, **Mathematical Forms**,
-**Temporal Systems**) más **Line Lattice** en Kinetic Geometry y **Lightning** en
-Fractal Growth. Los 15 efectos p5 siguen funcionando sin cambios.
+**Temporal Systems**) más **Line Lattice** en Kinetic Geometry, **Lightning** en
+Fractal Growth y **Bioweb** en Organic Structures. Los 15 efectos p5 siguen
+funcionando sin cambios.
 
 ![Studio](media/studio.png)
 
@@ -51,12 +52,14 @@ src/engine/
     TemporalVeil.js        feedback de framebuffer
     LineLattice.js         líneas finas instanciadas (flor/retícula/mándala)
     Lightning.js           árbol fractal de ramas eléctricas
+    Bioweb.js              red celular Voronoi con filamentos
   shaders/
     organic.js             vertex displacement + Fresnel/venas
     mathematical.js        SDF + ray marching
     temporal.js            acumulación / estelas
     lattice.js             quads de línea + núcleo/halo + antialias
     lightning.js           jitter coherente + pulso de energía
+    bioweb.js              Voronoi doble + máscara orgánica
   math/
     mat4.js                perspective/lookAt/multiply
     organicGeometry.js     torus knot procedural (testeable)
@@ -152,6 +155,7 @@ El mismo efecto con `hue: 0.035`, `seed: 47`:
 | `temporalVeil` | Temporal Systems | ping-pong de framebuffer, acumulación, estelas |
 | `lineLattice` | Kinetic Geometry | segmentos instanciados, antialias analítico, glow aditivo |
 | `lightning` | Fractal Growth | árbol fractal recursivo, jitter coherente, MAX blending |
+| `bioweb` | Organic Structures | Voronoi doble, filamentos, máscara orgánica |
 
 ### Organic Structures
 
@@ -248,7 +252,8 @@ Todos los valores abstractos viven en el JSON:
     "mathematicalForms": { "kick": 1, "body": 0.5, "mid": 0.8, "high": 0.8 },
     "temporalVeil": { "kick": 1, "body": 0.6, "mid": 0.9, "high": 0.8 },
     "lineLattice": { "kick": 0.8, "body": 0.6, "mid": 0.9, "high": 1.2 },
-    "lightning": { "kick": 1.2, "body": 0.5, "mid": 1.0, "high": 1.3 }
+    "lightning": { "kick": 1.2, "body": 0.5, "mid": 1.0, "high": 1.3 },
+    "bioweb": { "kick": 1.0, "body": 0.7, "mid": 0.9, "high": 1.1 }
   }
 }
 ```
@@ -319,7 +324,7 @@ la instancia. Catálogo en `src/scene/families.js`.
 | Familia | Variantes |
 |---|---|
 | Fluid Fields | `membrane`, `torus`, `ribbon`, `smoke`, `swarm`, `vortex` |
-| Organic Structures | `knot`, `cell`, `coral`, `biomech` |
+| Organic Structures | `knot`, `cell`, `coral`, `biomech`, `bioweb` |
 | Mathematical Forms | `mandelbulb`, `knot`, `lattice`, `orb` |
 | Temporal Systems | `veil`, `echo`, `smear`, `tunnel`, `datamosh` |
 | Kinetic Geometry | `tunnel`, `spiral`, `mandala`, `sacred`, `flower`, `lineLattice` |
@@ -327,9 +332,9 @@ la instancia. Catálogo en `src/scene/families.js`.
 | Fractal Growth | `tree`, `glitch`, `coral`, `tendril`, `lightning` |
 | Clásicos | `matrix`, `glitch`, `melt`, `yinYang` |
 
-Todas las variantes declaradas están implementadas y disponibles en el sampler,
-salvo la del roadmap Nocturne (`bioweb`), que aparece deshabilitada como
-“próx.”.
+Todas las variantes declaradas están implementadas y disponibles en el sampler:
+el roadmap Nocturne (`vortex`, `lineLattice`, `lightning`, `datamosh`,
+`bioweb`) está completo.
 En GPU, Fluid cambia la geometría inicial de partículas, Organic cambia el
 mesh, Math y Temporal cambian branches del shader. En p5, la variante viaja en
 `config.variant` y cada efecto ajusta composición, paleta y movimiento.
@@ -393,12 +398,21 @@ ruido. El contraste posterior deja el fondo negro y los bloques lila/blanco.
 El bloom usa un umbral más alto que las otras variantes temporales para que
 los bloques no se conviertan en manchas.
 
+### Bioweb (Fase 5)
+
+`bioweb` es un efecto fullscreen de Organic Structures. Calcula dos escalas de
+Voronoi animadas (células grandes + filamentos finos), deforma el dominio con
+simplex noise y aplica una máscara orgánica de baja frecuencia para abrir
+huecos negros. Los bordes de celda se dibujan con `F2 - F1` y un halo
+exponencial; los filamentos suman ruido de alta frecuencia. El audio expande la
+red, mueve el warp y pulsa el glow.
+
 ### Roadmap Nocturne
 
 - Fase 2 (implementada): `lineLattice` (mandalas/geometría de líneas aditivas).
 - Fase 3 (implementada): `lightning` (ramas recursivas con glow).
 - Fase 4 (implementada): `datamosh` (bloques desplazados sobre feedback).
-- Fase 5: `bioweb` (red celular/Voronoi con filamentos).
+- Fase 5 (implementada): `bioweb` (red celular/Voronoi con filamentos).
 - Fase 6: pack curado Nocturne.
 
 Los 15 efectos p5 históricos siguen accesibles. Los marcados como `retire` o
