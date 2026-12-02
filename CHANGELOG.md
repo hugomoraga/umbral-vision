@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Thumbnails automáticos del historial**: captura del canvas visible
+  (JPEG 160×100), asociación a la entrada y persistencia en IndexedDB.
+- **Hidratación al recargar**: los thumbnails persistidos se recuperan de forma
+  asíncrona y se muestran en el historial; si faltan, se usa un placeholder.
+- **Miniatura en la fila del historial** junto a nombre, origen y hora.
 - **Variantes completas por familia**:
   - Fluid Fields: `membrane`, `torus`, `ribbon`, `smoke`, `swarm`.
   - Organic Structures: `knot`, `cell`, `coral`, `biomech` (geometrías propias).

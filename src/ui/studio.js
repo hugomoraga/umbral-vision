@@ -43,6 +43,7 @@ import { sampleScene, mutateScene } from '../scene/sampler.js';
 import { createScene } from '../scene/Scene.js';
 import { getFamilyForScene, resolveVariant, getRetiredEffects } from '../scene/families.js';
 import { downloadFrame, copyShareURL, parseShareURL } from './share.js';
+import { captureVisibleThumbnail } from './sceneThumbnails.js';
 import { showToast, initToastListener } from './toast.js';
 import { initKeyboard } from './keyboard.js';
 import { initOnboarding } from './onboarding.js';
@@ -362,7 +363,8 @@ export function mountStudioUI() {
       const name = (prompt('Nombre de la escena:', fallback) || '').trim();
       if (!name) return;
       saveScene(name, scene);
-      history.push({ ...scene, name });
+      const entry = history.push({ ...scene, name });
+      scheduleSceneThumbnail(entry.id);
       refreshPresetSources();
       renderPresets();
       refreshSceneControls();
@@ -400,11 +402,53 @@ export function mountStudioUI() {
     sceneControls.refresh({
       scene,
       mode: playlist.mode,
-      history: history.list(),
+      history: history.list({ withThumbnails: true }),
       transitionType: state.transitionType,
       familyId: sceneFamilyId(scene),
       variantId: scene?.variant
     });
+  }
+
+  // ---- thumbnails del historial -----------------------------------------
+  let thumbnailToken = 0;
+  let thumbnailTimer = 0;
+
+  function scheduleSceneThumbnail(entryId) {
+    if (!entryId || typeof document === 'undefined' || document.visibilityState === 'hidden') return;
+    const token = ++thumbnailToken;
+    if (thumbnailTimer) clearTimeout(thumbnailTimer);
+
+    const capture = (tries = 0) => {
+      if (token !== thumbnailToken) return;
+      const data = captureVisibleThumbnail({ maxWidth: 160, maxHeight: 100, quality: 0.6 });
+      if (data) {
+        if (history.attachThumbnail(entryId, data)) refreshSceneControls();
+        return;
+      }
+      if (tries < 1) {
+        thumbnailTimer = setTimeout(() => capture(tries + 1), 600);
+      }
+    };
+
+    const waitForTransition = (attempt = 0) => {
+      if (token !== thumbnailToken) return;
+      const engineActive = isEngineEffect(state.current);
+      const stats = engineActive ? getEngineStats() : null;
+      if (engineActive && stats?.transitioning && attempt < 30) {
+        thumbnailTimer = setTimeout(() => waitForTransition(attempt + 1), 150);
+        return;
+      }
+      thumbnailTimer = setTimeout(() => {
+        if (token !== thumbnailToken) return;
+        if (typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(() => requestAnimationFrame(() => capture(0)));
+        } else {
+          capture(0);
+        }
+      }, engineActive ? 80 : 900);
+    };
+
+    waitForTransition();
   }
 
   function refreshPresetSources() {
@@ -427,7 +471,10 @@ export function mountStudioUI() {
     if (!applied) return null;
     state.current = applied.effect;
     if (thumbs) thumbs.highlight(applied.effect);
-    if (options.record) history.push(applied);
+    if (options.record) {
+      const entry = history.push(applied);
+      scheduleSceneThumbnail(entry.id);
+    }
     refreshEffectMeta();
     refreshSceneControls();
     return applied;
@@ -893,6 +940,9 @@ export function mountStudioUI() {
   paintPause();
   refreshEffectMeta();
   refreshSceneControls();
+  history.hydrateThumbnails().then((count) => {
+    if (count > 0) refreshSceneControls();
+  });
   openTab('params');
   syncPanelInert();
   if (!new URLSearchParams(window.location.search).has('nointro')) {

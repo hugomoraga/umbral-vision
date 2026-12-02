@@ -126,6 +126,45 @@ export function createHistory(options = {}) {
     }
   }
 
+  /**
+   * Asocia un thumbnail ya capturado a una entrada del historial.
+   * No guarda la imagen en localStorage: solo el flag `hasThumbnail`.
+   */
+  function attachThumbnail(id, thumbnail) {
+    const entry = entries.find((item) => item.id === id);
+    if (!entry || !thumbnail) return false;
+    entry.thumbnail = thumbnail;
+    entry.hasThumbnail = true;
+    persistEntries();
+    if (thumbnailStore) {
+      Promise.resolve(thumbnailStore.put(entry.id, thumbnail, { sceneId: entry.id }))
+        .catch(() => {});
+    }
+    return true;
+  }
+
+  /**
+   * Recupera thumbnails persistidos para las entradas que los declaran.
+   * Es asíncrono y no bloquea el arranque.
+   */
+  async function hydrateThumbnails({ limit: maxEntries = limit } = {}) {
+    if (!thumbnailStore) return 0;
+    const pending = entries
+      .slice(0, Math.max(0, Number(maxEntries) || 0))
+      .filter((entry) => entry.hasThumbnail && !entry.thumbnail);
+    let hydrated = 0;
+    await Promise.all(pending.map(async (entry) => {
+      try {
+        const data = await thumbnailStore.get(entry.id);
+        if (data) {
+          entry.thumbnail = data;
+          hydrated++;
+        }
+      } catch { /* noop */ }
+    }));
+    return hydrated;
+  }
+
   function remove(id) {
     const index = entries.findIndex((entry) => entry.id === id);
     if (index < 0) return false;
@@ -169,6 +208,8 @@ export function createHistory(options = {}) {
     list,
     get,
     getThumbnail,
+    attachThumbnail,
+    hydrateThumbnails,
     remove,
     clear,
     promote,

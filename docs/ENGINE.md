@@ -369,6 +369,13 @@ IndexedDB (`src/scene/storage.js`) con LRU y fallback a memoria; los genomas
 viven en localStorage. `src/scene/packs.js` exporta e importa packs JSON con
 merge por id y resumen de agregadas/omitidas/fallidas.
 
+Al aplicar o guardar una escena, `src/ui/sceneThumbnails.js` captura el canvas
+visible en un JPEG de 160×100 máximo. La captura espera a que termine la
+transición GPU (o un timeout corto en p5), se asocia a la entrada con
+`attachThumbnail()` y se guarda en IndexedDB. Al recargar, `hydrateThumbnails()`
+recupera las imágenes sin bloquear el arranque; el historial muestra la
+miniatura o un placeholder si no existe.
+
 ### Audio fast/slow y feedback
 
 `AudioReactive` expone ahora, por banda:

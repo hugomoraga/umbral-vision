@@ -179,9 +179,19 @@ export function createSceneControls(root, options = {}) {
       open.type = 'button';
       open.dataset.sceneId = entry.id;
       const scene = entry.scene || {};
-      open.append(el('b', null, scene.name || `${scene.effect || 'escena'} · ${scene.variant || '—'}`));
+      const thumb = el('span', 'uv-scene-history-thumb');
+      if (entry.thumbnail) {
+        const img = document.createElement('img');
+        img.src = entry.thumbnail;
+        img.alt = '';
+        img.loading = 'lazy';
+        thumb.append(img);
+      }
+      const copy = el('span', 'uv-scene-history-copy');
+      copy.append(el('b', null, scene.name || `${scene.effect || 'escena'} · ${scene.variant || '—'}`));
       const mode = scene.origin === 'generated' ? 'generada' : scene.origin === 'mutated' ? 'mutada' : 'guardada';
-      open.append(el('span', null, `${mode} · ${new Date(entry.at || Date.now()).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })}`));
+      copy.append(el('span', null, `${mode} · ${new Date(entry.at || Date.now()).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })}`));
+      open.append(thumb, copy);
       open.addEventListener('click', () => options.onHistorySelect?.(entry.id));
       const save = el('button', 'uv-btn uv-btn-icon', '');
       save.type = 'button';

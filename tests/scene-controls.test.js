@@ -99,13 +99,19 @@ describe('scene controls', () => {
     createSceneControls(root, {
       getState: () => ({
         scene,
-        history: [{ id: scene.id, scene, at: Date.now() }]
+        history: [{
+          id: scene.id,
+          scene,
+          at: Date.now(),
+          thumbnail: 'data:image/jpeg;base64,thumb'
+        }]
       }),
       onHistorySelect,
       onHistorySave
     });
     const rows = root.querySelectorAll('.uv-scene-history-row');
     expect(rows.length).toBe(1);
+    expect(rows[0].querySelector('.uv-scene-history-thumb img')?.src).toContain('data:image/jpeg');
     rows[0].querySelector('.uv-scene-history-open').click();
     expect(onHistorySelect).toHaveBeenCalledWith(scene.id);
     rows[0].querySelector('button.uv-btn-icon').click();

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { createHistory } from '../src/scene/history.js';
 import { createThumbnailStore } from '../src/scene/storage.js';
 import { exportPack, importPack, parsePack, serializePack } from '../src/scene/packs.js';
@@ -44,6 +44,31 @@ describe('rolling history', () => {
     localStorage.setItem('uv-corrupt-history', JSON.stringify([{ scene: { schemaVersion: 99 } }, { nope: true }]));
     const history = createHistory({ limit: 5, persist: true, storageKey: 'uv-corrupt-history' });
     expect(history.list()).toEqual([]);
+  });
+
+  it('adjunta e hidrata thumbnails desde el store', async () => {
+    const storeData = new Map();
+    const store = {
+      put: vi.fn((key, value) => { storeData.set(key, value); return Promise.resolve(true); }),
+      get: vi.fn((key) => Promise.resolve(storeData.get(key) ?? null)),
+      delete: vi.fn((key) => { storeData.delete(key); return Promise.resolve(true); }),
+      clear: vi.fn(() => { storeData.clear(); return Promise.resolve(); })
+    };
+    const key = 'uv-thumb-history';
+    localStorage.removeItem(key);
+    const first = createHistory({ limit: 5, persist: true, storageKey: key, thumbnailStore: store });
+    first.push(scene('thumb'), { thumbnail: 'data:image/jpeg;base64,a' });
+    expect(store.put).toHaveBeenCalled();
+
+    const second = createHistory({ limit: 5, persist: true, storageKey: key, thumbnailStore: store });
+    expect(second.list({ withThumbnails: true })[0].thumbnail).toBeNull();
+    const hydrated = await second.hydrateThumbnails();
+    expect(hydrated).toBe(1);
+    expect(second.list({ withThumbnails: true })[0].thumbnail).toBe('data:image/jpeg;base64,a');
+
+    expect(second.attachThumbnail('thumb', 'data:image/jpeg;base64,b')).toBe(true);
+    expect(second.list({ withThumbnails: true })[0].thumbnail).toBe('data:image/jpeg;base64,b');
+    expect(second.attachThumbnail('nope', 'data:image/jpeg;base64,c')).toBe(false);
   });
 });
 
