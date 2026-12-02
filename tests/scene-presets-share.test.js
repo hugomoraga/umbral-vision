@@ -7,7 +7,10 @@ import {
   duplicatePreset,
   getPresetScenes,
   promoteScene,
-  deletePreset
+  deletePreset,
+  backupPresets,
+  prunePresets,
+  installScenePresets
 } from '../src/ui/presets.js';
 import { buildShareURL, parseShareURL, sceneFromShareURL } from '../src/ui/share.js';
 import { createScene } from '../src/scene/Scene.js';
@@ -131,5 +134,40 @@ describe('share with scene genome', () => {
     const rebuilt = sceneFromShareURL('?effect=tunnel&p=%7B%22seed%22%3A3%7D');
     expect(rebuilt.effect).toBe('tunnel');
     expect(rebuilt.seed).toBe(3);
+  });
+});
+
+
+describe('Nocturne curated pack installation', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('instala escenas como presets de forma idempotente', () => {
+    const scenes = [
+      createScene({ id: 'cur_a', name: 'A', effect: 'fluidFields', variant: 'vortex', palette: { mode: 'nocturne' } }),
+      createScene({ id: 'cur_b', name: 'B', effect: 'bioweb', variant: 'bioweb', palette: { mode: 'nocturne' } })
+    ];
+    const first = installScenePresets(scenes);
+    const second = installScenePresets(scenes);
+    expect(first.added).toBe(2);
+    expect(second.added).toBe(2);
+    expect(getPresets()).toHaveLength(2);
+    expect(getPresets().map((preset) => preset.id).sort()).toEqual(['cur_a', 'cur_b']);
+  });
+
+  it('respalda y poda presets viejos sin tocar los Nocturne', () => {
+    savePreset('Viejo', { effect: 'tunnel', params: { seed: 1 } });
+    saveScene('Nocturne', createScene({
+      effect: 'fluidFields',
+      variant: 'vortex',
+      palette: { mode: 'nocturne' }
+    }));
+    const backedUp = backupPresets('test');
+    expect(backedUp).toBe(2);
+    const removed = prunePresets((preset) => preset.state?.scene?.palette?.mode === 'nocturne');
+    expect(removed).toBe(1);
+    expect(getPresets()).toHaveLength(1);
+    expect(getPresets()[0].state.scene.palette.mode).toBe('nocturne');
   });
 });

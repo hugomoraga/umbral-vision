@@ -32,7 +32,16 @@ import { createThumbnails } from './thumbnails.js';
 import { createEffectParams } from './effectParams.js';
 import { createAudioControls } from './audioControls.js';
 import { createSpectrum } from './spectrum.js';
-import { getPresets, getPresetScenes, savePreset, saveScene, deletePreset } from './presets.js';
+import {
+  getPresets,
+  getPresetScenes,
+  savePreset,
+  saveScene,
+  deletePreset,
+  backupPresets,
+  prunePresets,
+  installScenePresets
+} from './presets.js';
 import { exportPack, importPack, serializePack } from '../scene/packs.js';
 import { createSceneControls } from './sceneControls.js';
 import { createHistory } from '../scene/history.js';
@@ -40,8 +49,16 @@ import { createThumbnailStore } from '../scene/storage.js';
 import { createPlaylist, createSceneScheduler } from '../scene/playlist.js';
 import { sampleScene, mutateScene } from '../scene/sampler.js';
 import { createScene } from '../scene/Scene.js';
+import { CURATED_NOCTURNE_SCENES } from '../scene/curated.js';
 import { applyStyleToScene, styleFromScene } from '../scene/styles.js';
-import { getFamilyForScene, getDefaultVariantForEffect, resolveVariant, getRetiredEffects } from '../scene/families.js';
+import {
+  getFamilyForScene,
+  getDefaultVariantForEffect,
+  resolveVariant,
+  getRetiredEffects,
+  listNocturneFamilies,
+  NOCTURNE_CATALOG
+} from '../scene/families.js';
 import { downloadFrame, copyShareURL, parseShareURL } from './share.js';
 import { captureVisibleThumbnail } from './sceneThumbnails.js';
 import { showToast, initToastListener } from './toast.js';
@@ -110,6 +127,8 @@ const INTERVAL_KEY = 'umbral-vision:transition-interval';
 const MODE_KEY = 'umbral-vision:playback-mode';
 const TRANSITION_KEY = 'umbral-vision:transition-type';
 const STYLE_KEY = 'umbral-vision:visual-style';
+const NOCTURNE_PACK_KEY = 'umbral-vision:nocturne-pack';
+const NOCTURNE_PACK_VERSION = '1';
 
 function buildRegistry() {
   const previews = {};
@@ -142,7 +161,12 @@ export function mountStudioUI() {
 
   initToastListener();
   const ALL = buildRegistry();
-  const names = ORDER.filter((n) => ALL[n]).concat(Object.keys(ALL).filter((n) => !ORDER.includes(n)));
+  const NOCTURNE_FAMILIES = listNocturneFamilies();
+  const NOCTURNE_EFFECTS = new Set(
+    NOCTURNE_FAMILIES.flatMap((family) => Object.values(family.variants).map((entry) => entry.effect))
+  );
+  const names = ORDER.filter((n) => ALL[n] && NOCTURNE_EFFECTS.has(n))
+    .concat(Object.keys(ALL).filter((n) => !ORDER.includes(n) && NOCTURNE_EFFECTS.has(n)));
   const thumbsEl = document.getElementById('thumbnails');
 
   const shareParams = parseShareURL(window.location.search);
@@ -295,6 +319,32 @@ export function mountStudioUI() {
   // ---- escenas: familias, generación y memoria ---------------------------
   const thumbnailStore = createThumbnailStore();
   const history = createHistory({ limit: 30, thumbnailStore });
+
+  // Pack curado Nocturne: archiva presets viejos y deja sólo escenas Nocturne
+  // del catálogo actual. El catálogo completo y el código siguen intactos.
+  function ensureNocturnePack() {
+    try {
+      if (localStorage.getItem(NOCTURNE_PACK_KEY) === NOCTURNE_PACK_VERSION) return null;
+      const current = getPresets();
+      const keep = current.filter((preset) => {
+        const scene = preset.state?.scene;
+        return scene?.palette?.mode === 'nocturne' && NOCTURNE_EFFECTS.has(scene.effect);
+      });
+      const removed = current.length - keep.length;
+      if (removed > 0) {
+        backupPresets('nocturne-cleanup');
+        const keepIds = new Set(keep.map((preset) => preset.id));
+        prunePresets((preset) => keepIds.has(preset.id));
+      }
+      const installed = installScenePresets(CURATED_NOCTURNE_SCENES);
+      localStorage.setItem(NOCTURNE_PACK_KEY, NOCTURNE_PACK_VERSION);
+      return { removed, added: installed.added };
+    } catch {
+      return null;
+    }
+  }
+  const packResult = ensureNocturnePack();
+
   let storedMode = 'hybrid';
   try { storedMode = localStorage.getItem(MODE_KEY) || 'hybrid'; } catch { /* noop */ }
   const playlist = createPlaylist({
@@ -319,6 +369,8 @@ export function mountStudioUI() {
   else panel.querySelector('.panel-body')?.appendChild(sceneHost);
 
   const sceneControls = createSceneControls(sceneHost, {
+    families: NOCTURNE_FAMILIES,
+    catalog: NOCTURNE_CATALOG,
     isFamilyAvailable: (family) => family.renderer !== 'webgl' || gpuAvailable,
     getState: () => ({
       scene: safeScene(),
@@ -582,8 +634,9 @@ export function mountStudioUI() {
   });
 
   // ---- thumbnails --------------------------------------------------------
+  const nocturneRegistry = Object.fromEntries(names.map((name) => [name, ALL[name]]));
   const thumbs = thumbsEl
-    ? createThumbnails(thumbsEl, ALL, (name) => selectEffect(name), {
+    ? createThumbnails(thumbsEl, nocturneRegistry, (name) => selectEffect(name), {
         labels: SHORT_LABELS,
         order: names,
         classicNames: getRetiredEffects()
@@ -1009,6 +1062,12 @@ export function mountStudioUI() {
       getEngineStats,
       getState: () => ({ ...state, immersive })
     };
+  }
+
+  if (packResult) {
+    showToast(packResult.removed > 0
+      ? `Pack Nocturne · ${packResult.removed} presets viejos archivados`
+      : 'Pack Nocturne instalado');
   }
 
   return {

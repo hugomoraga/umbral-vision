@@ -4,7 +4,7 @@
  * motor directamente, así puede testearse sin WebGL.
  */
 
-import { FAMILIES, listFamilies, resolveVariant, getFamilyForScene } from '../scene/families.js';
+import { FAMILIES, listFamilies, getFamilyForScene } from '../scene/families.js';
 import { PLAYBACK_MODES } from '../scene/playlist.js';
 import { TRANSITION_TYPES, TRANSITION_LABELS } from '../scene/transitionDirector.js';
 import { STYLE_IDS, STYLE_LABELS } from '../scene/styles.js';
@@ -43,8 +43,12 @@ export function createSceneControls(root, options = {}) {
   if (!root) return { refresh() {}, destroy() {}, setMode() {}, get elements() { return {}; } };
 
   const isFamilyAvailable = options.isFamilyAvailable || (() => true);
+  const catalog = options.catalog || FAMILIES;
+  const families = Array.isArray(options.families)
+    ? options.families
+    : listFamilies({ includeClassics: true });
   const fallbackFamilyId = () => {
-    const available = listFamilies({ includeClassics: true }).find((family) => isFamilyAvailable(family));
+    const available = families.find((family) => isFamilyAvailable(family));
     return available ? available.id : 'fluidFields';
   };
 
@@ -75,7 +79,7 @@ export function createSceneControls(root, options = {}) {
   familyRow.append(el('span', null, 'Familia'));
   const familySelect = el('select', 'uv-select');
   familySelect.id = 'uv-family-select';
-  for (const family of listFamilies({ includeClassics: true })) {
+  for (const family of families) {
     const available = isFamilyAvailable(family);
     const option = el('option', null, available ? family.label : `${family.label} (requiere WebGL 2)`);
     option.value = family.id;
@@ -150,7 +154,7 @@ export function createSceneControls(root, options = {}) {
   let lastRenderedHistory = -1;
 
   function variantsFor(familyId) {
-    const family = FAMILIES[familyId];
+    const family = catalog[familyId];
     if (!family) return [];
     return Object.entries(family.variants).map(([id, entry]) => ({ id, ...entry }));
   }
@@ -163,15 +167,16 @@ export function createSceneControls(root, options = {}) {
       if (entry.implemented === false) option.disabled = true;
       variantSelect.append(option);
     }
-    const fallback = FAMILIES[familyId]?.defaultVariant;
+    const fallback = catalog[familyId]?.defaultVariant;
     variantSelect.value = variantsFor(familyId).some((v) => v.id === selected) ? selected : fallback;
   }
 
   function currentSelection() {
     const familyId = familySelect.value;
     const variantId = variantSelect.value;
-    const resolved = resolveVariant(familyId, variantId);
-    return { familyId, variantId, effect: resolved?.effect || '' };
+    const family = catalog[familyId];
+    const entry = family?.variants?.[variantId];
+    return { familyId, variantId, effect: entry?.effect || family?.effect || '' };
   }
 
   function renderHistory(history) {
@@ -203,7 +208,10 @@ export function createSceneControls(root, options = {}) {
       }
       const copy = el('span', 'uv-scene-history-copy');
       copy.append(el('b', null, scene.name || `${scene.effect || 'escena'} · ${scene.variant || '—'}`));
-      const mode = scene.origin === 'generated' ? 'generada' : scene.origin === 'mutated' ? 'mutada' : 'guardada';
+      const mode = scene.origin === 'generated' ? 'generada'
+        : scene.origin === 'mutated' ? 'mutada'
+        : scene.origin === 'curated' ? 'curada'
+        : 'guardada';
       copy.append(el('span', null, `${mode} · ${new Date(entry.at || Date.now()).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })}`));
       open.append(thumb, copy);
       open.addEventListener('click', () => options.onHistorySelect?.(entry.id));
@@ -228,11 +236,11 @@ export function createSceneControls(root, options = {}) {
       || (scene ? getFamilyForScene(scene) : null)
       || familySelect.value
       || 'fluidFields';
-    if (!FAMILIES[familyId] || !isFamilyAvailable(FAMILIES[familyId])) {
+    if (!catalog[familyId] || !isFamilyAvailable(catalog[familyId])) {
       familyId = fallbackFamilyId();
     }
-    if (FAMILIES[familyId]) familySelect.value = familyId;
-    paintVariants(familyId, state.variantId || scene?.variant || FAMILIES[familyId]?.defaultVariant);
+    if (catalog[familyId]) familySelect.value = familyId;
+    paintVariants(familyId, state.variantId || scene?.variant || catalog[familyId]?.defaultVariant);
     const isClassic = familyId === 'classics';
     classicBadge.hidden = !isClassic;
     status.textContent = scene
@@ -243,7 +251,7 @@ export function createSceneControls(root, options = {}) {
 
   modeSelect.addEventListener('change', () => options.onModeChange?.(modeSelect.value));
   familySelect.addEventListener('change', () => {
-    paintVariants(familySelect.value, FAMILIES[familySelect.value]?.defaultVariant);
+    paintVariants(familySelect.value, catalog[familySelect.value]?.defaultVariant);
     classicBadge.hidden = familySelect.value !== 'classics';
     options.onSelect?.(currentSelection());
   });

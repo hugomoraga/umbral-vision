@@ -291,7 +291,7 @@ puede promoverse a preset. El genoma vive en `src/scene/Scene.js`:
 {
   schemaVersion: 2,
   id, name, createdAt, updatedAt,
-  origin: 'manual' | 'generated' | 'mutated',
+  origin: 'manual' | 'generated' | 'mutated' | 'curated',
   parentId,
   effect: 'fluidFields',
   variant: 'torus',
@@ -413,7 +413,30 @@ red, mueve el warp y pulsa el glow.
 - Fase 3 (implementada): `lightning` (ramas recursivas con glow).
 - Fase 4 (implementada): `datamosh` (bloques desplazados sobre feedback).
 - Fase 5 (implementada): `bioweb` (red celular/Voronoi con filamentos).
-- Fase 6: pack curado Nocturne.
+- Fase 6 (implementada): pack curado Nocturne.
+
+### Catálogo Nocturne y pack curado (Fase 6)
+
+La UI de Nocturne no muestra el catálogo p5 completo. El selector de efectos y
+de familias usa `NOCTURNE_CATALOG` (`src/scene/families.js`), que deja visibles
+solo las familias y variantes del lenguaje nuevo:
+
+- Fluid Fields, Organic Structures, Mathematical Forms y Temporal Systems
+  completas.
+- Kinetic Geometry solo `lineLattice`.
+- Fractal Growth solo `lightning`.
+
+Waves & Fields y Clásicos quedan fuera de la UI, pero **el código sigue
+existiendo** y las URLs viejas siguen resolviendo el efecto. El sampler
+generativo también elige solo variantes del catálogo Nocturne.
+
+`src/scene/curated.js` define el pack curado: diez escenas Nocturne (vórtice,
+retícula, mándala, relámpago, datamosh, bioweb, membrana, nudo, mandelbulb y
+velo). En el primer arranque del pack, `studio.js` archiva los presets que no
+sean Nocturne o que usen efectos fuera del catálogo en
+`umbral-vision:presets:backup`, los quita de la lista y instala las escenas
+curadas de forma idempotente. Así los presets viejos no vuelven a aparecer,
+pero no se pierden: quedan en la copia de seguridad.
 
 Los 15 efectos p5 históricos siguen accesibles. Los marcados como `retire` o
 `merge` salen de la taxonomía principal y quedan bajo **Clásicos**; no se borra

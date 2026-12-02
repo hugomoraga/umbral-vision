@@ -25,6 +25,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   doble, filamentos, máscara orgánica y respuesta al audio.
 - **Roadmap Nocturne completo**: `vortex`, `lineLattice`, `lightning`, `datamosh`
   y `bioweb` implementadas.
+- **Pack curado Nocturne (Fase 6)**: diez escenas listas para preset y catálogo
+  de UI filtrado a las familias/variantes Nocturne. Los efectos p5 viejos
+  siguen en código y accesibles por URL, pero no se muestran en el instrumento.
+- **Limpieza de presets viejos**: al primer arranque del pack, los presets fuera
+  del estilo se archivan en `umbral-vision:presets:backup` y se quitan de la
+  lista visible.
 - **Thumbnails automáticos del historial**: captura del canvas visible
   (JPEG 160×100), asociación a la entrada y persistencia en IndexedDB.
 - **Hidratación al recargar**: los thumbnails persistidos se recuperan de forma

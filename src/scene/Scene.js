@@ -10,7 +10,7 @@
 import { getDefaultVariantForEffect } from './families.js';
 
 export const SCENE_SCHEMA_VERSION = 2;
-export const SCENE_ORIGINS = Object.freeze(['manual', 'generated', 'mutated']);
+export const SCENE_ORIGINS = Object.freeze(['manual', 'generated', 'mutated', 'curated']);
 
 export const DEFAULT_PALETTE = Object.freeze({
   mode: 'procedural',

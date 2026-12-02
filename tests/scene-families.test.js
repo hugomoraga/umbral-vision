@@ -6,6 +6,8 @@ import {
   FAMILY_LIST,
   validateFamilyCatalog,
   listFamilies,
+  listNocturneFamilies,
+  NOCTURNE_CATALOG,
   getFamily,
   getFamilyForScene,
   getVariant,
@@ -53,6 +55,20 @@ describe('family catalog', () => {
         expect(planned.has(id), `${family.id}/${id} no está en el roadmap`).toBe(true);
       }
     }
+  });
+
+  it('expone un catálogo Nocturne sin familias ni variantes básicas', () => {
+    const families = listNocturneFamilies();
+    expect(families.map((family) => family.id)).toEqual([
+      'fluidFields', 'organicStructures', 'mathematicalForms',
+      'temporalSystems', 'kineticGeometry', 'fractalGrowth'
+    ]);
+    expect(families.some((family) => family.id === 'wavesAndFields')).toBe(false);
+    expect(families.some((family) => family.id === 'classics')).toBe(false);
+    expect(Object.keys(NOCTURNE_CATALOG.kineticGeometry.variants)).toEqual(['lineLattice']);
+    expect(Object.keys(NOCTURNE_CATALOG.fractalGrowth.variants)).toEqual(['lightning']);
+    expect(NOCTURNE_CATALOG.kineticGeometry.defaultVariant).toBe('lineLattice');
+    expect(NOCTURNE_CATALOG.fractalGrowth.defaultVariant).toBe('lightning');
   });
 
   it('resuelve variantes al efecto real', () => {

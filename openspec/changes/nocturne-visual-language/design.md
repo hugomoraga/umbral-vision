@@ -92,7 +92,9 @@ La variante se marca implementada y se agrega a la familia. El look fino se comp
 - **Fase 5 — bioweb (implementada)**: fullscreen shader con dos escalas de
   Voronoi, distancia `F2 - F1` para los bordes, máscara orgánica y filamentos
   de alta frecuencia. El audio mueve el warp y el glow.
-- **Fase 6 — pack Nocturne**: presets curados de todas las variantes.
+- **Fase 6 — pack Nocturne (implementada)**: diez escenas curadas en
+  `src/scene/curated.js`, catálogo de UI filtrado (`NOCTURNE_CATALOG`) y
+  migración que archiva presets viejos en `umbral-vision:presets:backup`.
 
 Las variantes futuras se declaran en `families.js` con `implemented:false` para que la UI las muestre deshabilitadas y el sampler no las elija.
 
@@ -110,4 +112,6 @@ Las variantes futuras se declaran en `families.js` con `implemented:false` para 
   umbral de bloom más alto para conservar el contraste.
 - **Voronoi demasiado blando** → dos escalas + filamentos de alta frecuencia y
   máscara de baja frecuencia para abrir huecos negros.
+- **Presets viejos que no encajan** → se archivan en una copia de seguridad y
+  se filtran de la lista; el código de los efectos p5 sigue intacto.
 - **Roadmap no implementado** → variantes planificadas deshabilitadas y specs/tareas pendientes.

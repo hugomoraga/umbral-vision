@@ -14,6 +14,7 @@ import {
 } from '../scene/Scene.js';
 
 const STORAGE_KEY = 'umbral-vision:presets';
+const BACKUP_KEY = 'umbral-vision:presets:backup';
 const memoryFallback = { data: [], warned: false };
 
 function newId() {
@@ -114,6 +115,72 @@ export function saveScene(name, scene, extra = {}) {
     scene,
     presetId: scene.id
   });
+}
+
+
+/**
+ * Guarda una copia de seguridad de los presets crudos antes de limpiarlos.
+ * Devuelve la cantidad respaldada.
+ */
+export function backupPresets(reason = 'manual') {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return 0;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length === 0) return 0;
+    localStorage.setItem(BACKUP_KEY, JSON.stringify({
+      at: new Date().toISOString(),
+      reason,
+      presets: parsed
+    }));
+    return parsed.length;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Elimina los presets que no cumplen el predicado. Devuelve cuántos quitó.
+ */
+export function prunePresets(predicate) {
+  if (typeof predicate !== 'function') return 0;
+  const list = readPresets();
+  const kept = list.filter(predicate);
+  const removed = list.length - kept.length;
+  if (removed > 0) writePresets(kept);
+  return removed;
+}
+
+/**
+ * Instala escenas como presets. Conserva el id de la escena para que el pack
+ * sea idempotente. `replace` limpia la lista antes de instalar.
+ */
+export function installScenePresets(scenes, { replace = false } = {}) {
+  const list = replace ? [] : readPresets();
+  let added = 0;
+  (scenes || []).forEach((input, index) => {
+    if (!input) return;
+    const scene = createScene(input);
+    const id = scene.id || newId();
+    const preset = {
+      id,
+      name: scene.name || `Nocturne ${index + 1}`,
+      state: {
+        effect: scene.effect,
+        interval: null,
+        audioEnabled: false,
+        params: sceneToEffectParams(scene),
+        scene: createScene({ ...scene, id })
+      },
+      createdAt: new Date(Date.now() - index * 1000).toISOString()
+    };
+    const existing = list.findIndex((item) => item.id === id);
+    if (existing >= 0) list[existing] = preset;
+    else list.push(preset);
+    added++;
+  });
+  if (added > 0) writePresets(list);
+  return { added, total: list.length };
 }
 
 export function loadPreset(id) {

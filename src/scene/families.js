@@ -161,6 +161,59 @@ export const FAMILIES = Object.freeze({
 
 export const FAMILY_LIST = Object.freeze(Object.keys(FAMILIES));
 
+/**
+ * Catálogo visible para el lenguaje Nocturne: sólo las familias y variantes
+ * que forman parte de la estética nueva. El catálogo completo sigue existiendo
+ * para compatibilidad de presets, URLs y código.
+ */
+export const NOCTURNE_VARIANTS = Object.freeze({
+  fluidFields: Object.freeze(['membrane', 'torus', 'ribbon', 'smoke', 'swarm', 'vortex']),
+  organicStructures: Object.freeze(['knot', 'cell', 'coral', 'biomech', 'bioweb']),
+  mathematicalForms: Object.freeze(['mandelbulb', 'knot', 'lattice', 'orb']),
+  temporalSystems: Object.freeze(['veil', 'echo', 'smear', 'tunnel', 'datamosh']),
+  kineticGeometry: Object.freeze(['lineLattice']),
+  fractalGrowth: Object.freeze(['lightning'])
+});
+
+export const NOCTURNE_FAMILY_IDS = Object.freeze(Object.keys(NOCTURNE_VARIANTS));
+
+function buildNocturneCatalog() {
+  const catalog = {};
+  for (const [familyId, allowed] of Object.entries(NOCTURNE_VARIANTS)) {
+    const family = FAMILIES[familyId];
+    if (!family) continue;
+    const variants = {};
+    for (const variantId of allowed) {
+      if (family.variants[variantId]) variants[variantId] = family.variants[variantId];
+    }
+    const ids = Object.keys(variants);
+    const defaultVariant = variants[family.defaultVariant] ? family.defaultVariant : ids[0];
+    catalog[familyId] = Object.freeze({
+      ...family,
+      defaultVariant,
+      variants: Object.freeze(variants)
+    });
+  }
+  return Object.freeze(catalog);
+}
+
+export const NOCTURNE_CATALOG = buildNocturneCatalog();
+
+export function listNocturneFamilies() {
+  return NOCTURNE_FAMILY_IDS.map((id) => NOCTURNE_CATALOG[id]).filter(Boolean);
+}
+
+export function getNocturneFamily(familyId) {
+  return Object.prototype.hasOwnProperty.call(NOCTURNE_CATALOG, familyId)
+    ? NOCTURNE_CATALOG[familyId]
+    : null;
+}
+
+export function isNocturneFamily(familyId) {
+  return Object.prototype.hasOwnProperty.call(NOCTURNE_CATALOG, familyId);
+}
+
+
 export function getFamily(familyId) {
   return Object.prototype.hasOwnProperty.call(FAMILIES, familyId) ? FAMILIES[familyId] : null;
 }

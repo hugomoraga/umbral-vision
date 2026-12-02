@@ -61,6 +61,26 @@ bordes luminosos y filamentos, con una máscara orgánica que abra huecos negros
 - **THEN** el motor muestra una red de células y filamentos y el sampler puede
   generar escenas con esa variante
 
+### Requirement: Catálogo y pack curado Nocturne
+
+La UI SHALL exponer sólo el catálogo Nocturne (familias y variantes del lenguaje
+nuevo), manteniendo el catálogo completo en código para URLs y presets viejos.
+El sistema SHALL instalar un pack curado de escenas Nocturne y archivar los
+presets que no pertenezcan al estilo en `umbral-vision:presets:backup` antes de
+quitarlos de la lista visible.
+
+#### Scenario: Primer arranque del pack
+
+- **WHEN** el usuario abre el instrumento con presets viejos
+- **THEN** los presets fuera de Nocturne se archivan, se quitan de la lista y se
+  instalan las escenas curadas
+
+#### Scenario: Efecto p5 viejo por URL
+
+- **WHEN** una URL referencia un efecto p5 fuera del catálogo Nocturne
+- **THEN** el efecto sigue resolviendo y ejecutándose, aunque no aparezca en el
+  selector de efectos
+
 ### Requirement: Roadmap Nocturne completo
 
 Las variantes del roadmap (`vortex`, `lineLattice`, `lightning`, `datamosh` y

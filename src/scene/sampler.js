@@ -8,7 +8,8 @@ import {
   getFamily,
   getFamilyForScene,
   resolveVariant,
-  listFamilies
+  listFamilies,
+  NOCTURNE_CATALOG
 } from './families.js';
 import {
   createScene,
@@ -181,14 +182,16 @@ function samplePost(rng) {
 
 function availableVariants(family) {
   if (!family) return [];
+  const allowed = NOCTURNE_CATALOG[family.id]?.variants;
   return Object.entries(family.variants)
-    .filter(([, entry]) => entry.implemented !== false)
+    .filter(([id, entry]) => entry.implemented !== false && (!allowed || !!allowed[id]))
     .map(([id]) => id);
 }
 
 function familyFromInput(rng, familyId) {
   if (familyId) return getFamily(familyId);
-  const families = listFamilies({ includeClassics: false });
+  const families = listFamilies({ includeClassics: false })
+    .filter((family) => !!NOCTURNE_CATALOG[family.id]);
   const eligible = families.filter((family) => availableVariants(family).length > 0);
   return eligible[Math.floor(rng() * eligible.length)] || eligible[0] || null;
 }

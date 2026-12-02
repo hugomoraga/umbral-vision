@@ -28,8 +28,10 @@ Para acercarnos hay que agregar una capa de estilo global (duotono Nocturne + po
 - **Fase 5 — Bioweb**
   - Efecto GPU `bioweb` en Organic Structures: Voronoi doble, filamentos y
     máscara orgánica.
-  - Completar el roadmap Nocturne de variantes (el pack curado queda como
-    Fase 6).
+- **Fase 6 — Pack curado y catálogo Nocturne**
+  - Diez escenas curadas para preset.
+  - UI filtrada al catálogo Nocturne; los efectos p5 viejos quedan en código.
+  - Archivo y limpieza de presets viejos al primer arranque.
 - **No BREAKING**: escenas y presets sin estilo siguen en `Natural`.
 
 ## Capabilities
@@ -57,6 +59,9 @@ Para acercarnos hay que agregar una capa de estilo global (duotono Nocturne + po
 - `src/engine/effects/Bioweb.js`, `src/engine/shaders/bioweb.js`: efecto
   `bioweb`.
 - `src/scene/families.js`: variantes `vortex`, `lineLattice`, `lightning`,
-  `datamosh` y `bioweb`.
+  `datamosh`, `bioweb` y catálogo `NOCTURNE_CATALOG`.
+- `src/scene/curated.js`: pack curado de diez escenas Nocturne.
+- `src/ui/presets.js` y `src/ui/studio.js`: instalación idempotente, archivo y
+  limpieza de presets viejos; catálogo de UI filtrado.
 - `src/ui/sceneControls.js` y `src/ui/studio.js`: selector de estilo.
 - Tests y `docs/ENGINE.md`, `CHANGELOG.md`.

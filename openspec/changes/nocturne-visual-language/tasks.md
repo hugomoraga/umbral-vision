@@ -24,10 +24,10 @@
 - [x] 4.1 Ejecutar lint, tests, `build` y `build:site`; verificar el sitio local con Nocturne + vortex.
 - [x] 4.2 Commit, push y verificar GitHub Pages.
 
-## 5. Fases posteriores (pendientes)
+## 5. Roadmap Nocturne
 
 - [x] 5.1 `lineLattice`: mandalas/geometría de líneas aditivas finas.
 - [x] 5.2 `lightning`: ramas recursivas con ruido y glow.
 - [x] 5.3 `datamosh`: desplazamiento de bloques sobre feedback.
 - [x] 5.4 `bioweb`: red celular/Voronoi con filamentos.
-- [ ] 5.5 Pack curado Nocturne con presets de todas las variantes.
+- [x] 5.5 Pack curado Nocturne con presets de todas las variantes; catálogo de UI filtrado y presets viejos archivados.
