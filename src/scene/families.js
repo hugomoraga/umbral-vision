@@ -94,7 +94,7 @@ export const FAMILIES = Object.freeze({
       echo: variant('Eco', 'temporalVeil', { feedback: 'echo', emitters: 'rings' }, true),
       smear: variant('Smear', 'temporalVeil', { feedback: 'directional', emitters: 'streaks' }, true),
       tunnel: variant('Túnel temporal', 'temporalVeil', { feedback: 'zoom', emitters: 'tunnel' }, true),
-      datamosh: variant('Datamosh', 'temporalVeil', { feedback: 'blocks', emitters: 'glitch' })
+      datamosh: variant('Datamosh', 'temporalVeil', { feedback: 'blocks', emitters: 'glitch', topology: 'block-grid' }, true)
     }
   },
   kineticGeometry: {

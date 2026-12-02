@@ -36,9 +36,24 @@ MUST evitar que las bifurcaciones se saturen en blanco.
 - **THEN** el motor dibuja un árbol de ramas eléctricas con glow y el sampler
   puede generar escenas con esa variante
 
+### Requirement: Variante datamosh
+
+Temporal Systems SHALL incluir una variante `datamosh` implementada sobre el
+feedback de Temporal Veil. La variante MUST cuantizar la imagen en bloques,
+desplazar filas y conservar un contraste alto entre negro y bloques
+lila/blanco.
+
+#### Scenario: Generar datamosh
+
+- **WHEN** se genera o selecciona `temporalSystems/datamosh`
+- **THEN** el motor muestra bandas de bloques desplazados con scanlines y el
+  sampler puede generar escenas con esa variante
+
 ### Requirement: Variantes Nocturne planificadas
 
-El catálogo SHALL declarar las variantes `datamosh` y `bioweb` como planificadas, visibles en la UI pero deshabilitadas. El sampler MUST NOT generarlas hasta que se marquen como implementadas.
+El catálogo SHALL declarar la variante `bioweb` como planificada, visible en la
+UI pero deshabilitada. El sampler MUST NOT generarla hasta que se marque como
+implementada.
 
 #### Scenario: Variante planificada en la UI
 

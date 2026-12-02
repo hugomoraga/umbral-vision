@@ -56,7 +56,7 @@ describe('GPU variant coverage', () => {
     fluidFields: ['membrane', 'torus', 'ribbon', 'smoke', 'swarm', 'vortex'],
     organicStructures: ['knot', 'cell', 'coral', 'biomech'],
     mathematicalForms: ['mandelbulb', 'knot', 'lattice', 'orb'],
-    temporalSystems: ['veil', 'echo', 'smear', 'tunnel']
+    temporalSystems: ['veil', 'echo', 'smear', 'tunnel', 'datamosh']
   };
 
   it('el sampler puede generar todas las variantes GPU', () => {
@@ -83,8 +83,15 @@ describe('GPU variant coverage', () => {
     expect(validateSample(scene), 'fractalGrowth/lightning').toEqual([]);
   });
 
+  it('el sampler puede generar datamosh', () => {
+    const scene = sampleScene({ familyId: 'temporalSystems', variantId: 'datamosh', seed: 31 });
+    expect(scene.variant).toBe('datamosh');
+    expect(scene.effect).toBe('temporalVeil');
+    expect(validateSample(scene), 'temporalSystems/datamosh').toEqual([]);
+  });
+
   it('el sampler no elige variantes planificadas', () => {
-    const planned = new Set(['datamosh', 'bioweb']);
+    const planned = new Set(['bioweb']);
     for (let seed = 0; seed < 80; seed++) {
       const scene = sampleScene({ seed });
       expect(planned.has(scene.variant), `seed ${seed}: ${scene.variant}`).toBe(false);
@@ -100,6 +107,8 @@ describe('GPU variant coverage', () => {
     expect(TEMPORAL_FRAG).toContain('uVariant == 1');
     expect(TEMPORAL_FRAG).toContain('uVariant == 2');
     expect(TEMPORAL_FRAG).toContain('uVariant == 3');
+    expect(TEMPORAL_FRAG).toContain('uVariant == 4');
+    expect(TEMPORAL_FRAG).toContain('Datamosh');
   });
 });
 

@@ -86,7 +86,9 @@ La variante se marca implementada y se agrega a la familia. El look fino se comp
   ramas laterales; grosor por profundidad; jitter coherente por posición en el
   vertex shader y pulso de energía en el fragment. Blending `MAX` para que las
   bifurcaciones no sumen blancos.
-- **Fase 4 — datamosh**: feedback con UV cuantizada en bloques y desplazamiento por ruido/audio.
+- **Fase 4 — datamosh (implementada)**: branch de Temporal Veil con UV
+  cuantizada en bloques, desplazamiento de filas, muestreo pixelado del frame
+  anterior y contraste duro para conservar negros y bloques lila/blanco.
 - **Fase 5 — bioweb**: Voronoi/cellular noise con bordes finos y filamentos.
 - **Fase 6 — pack Nocturne**: presets curados de todas las variantes.
 
@@ -102,4 +104,6 @@ Las variantes futuras se declaran en `families.js` con `implemented:false` para 
   antialias analítico; sin eso, Nocturne disuelve la retícula.
 - **Blending aditivo en ramas densas** → `lightning` usa `gl.MAX`; con `FUNC_ADD`
   las bifurcaciones se convierten en blobs blancos.
+- **Feedback que lava el datamosh** → decay reducido, muestreo pixelado y
+  umbral de bloom más alto para conservar el contraste.
 - **Roadmap no implementado** → variantes planificadas deshabilitadas y specs/tareas pendientes.

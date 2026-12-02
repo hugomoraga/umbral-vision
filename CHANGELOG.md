@@ -19,8 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Lightning (Fase 3)**: efecto GPU `lightning` de árbol fractal recursivo con
   ramas laterales, jitter coherente, pulso de energía y blending MAX para evitar
   blobs en las bifurcaciones.
-- **Roadmap Nocturne**: `datamosh` y `bioweb` declaradas como planificadas y
-  deshabilitadas en la UI.
+- **Datamosh (Fase 4)**: variante GPU de Temporal Veil con bloques desplazados,
+  feedback pixelado, bandas activas, scanlines y contraste alto.
+- **Roadmap Nocturne**: `bioweb` declarada como planificada y deshabilitada en
+  la UI.
 - **Thumbnails automáticos del historial**: captura del canvas visible
   (JPEG 160×100), asociación a la entrada y persistencia en IndexedDB.
 - **Hidratación al recargar**: los thumbnails persistidos se recuperan de forma
@@ -30,7 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Fluid Fields: `membrane`, `torus`, `ribbon`, `smoke`, `swarm`.
   - Organic Structures: `knot`, `cell`, `coral`, `biomech` (geometrías propias).
   - Mathematical Forms: `mandelbulb`, `knot`, `lattice`, `orb` (branches SDF).
-  - Temporal Systems: `veil`, `echo`, `smear`, `tunnel` (emisión y feedback).
+  - Temporal Systems: `veil`, `echo`, `smear`, `tunnel`, `datamosh` (emisión y
+    feedback).
   - Kinetic Geometry: `flower`, `lineLattice`; Waves & Fields: `interference`;
     Fractal Growth: `coral`, `tendril`, `lightning`.
 - `getFamilyForScene()` resuelve familia + variante aunque un efecto p5 se

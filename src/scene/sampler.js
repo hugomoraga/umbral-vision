@@ -76,7 +76,7 @@ export const SAMPLER_SPECS = Object.freeze({
     }
   },
   temporalSystems: {
-    variants: ['veil'],
+    variants: ['veil', 'echo', 'smear', 'tunnel', 'datamosh'],
     params: {
       speed: { min: 0.5, max: 1.8, default: 1, sigma: 0.16 },
       decay: { min: 0.82, max: 0.985, default: 0.93, sigma: 0.025 },

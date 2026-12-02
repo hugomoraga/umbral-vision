@@ -7,7 +7,7 @@
  * estelas que evolucionan a partir de su propio historial.
  */
 
-import { FRAG_HEADER, SIMPLEX, PALETTE } from './common.js';
+import { FRAG_HEADER, HASH, SIMPLEX, PALETTE } from './common.js';
 import { FULLSCREEN_VERT } from './post.js';
 
 export const TEMPORAL_VERT = FULLSCREEN_VERT;
@@ -39,6 +39,7 @@ uniform float uAudioAmount;
 
 out vec4 outColor;
 
+${HASH}
 ${SIMPLEX}
 ${PALETTE}
 
@@ -65,6 +66,49 @@ void main() {
   float ring = 0.0;
   float filaments = 0.0;
   float glowMask = 0.0;
+
+  if (uVariant == 4) {
+    // Datamosh: bandas horizontales con bloques desplazados, algunos tramos
+    // brillantes y scanlines. El negro entre bandas es parte del look.
+    vec2 grid = vec2(52.0, 26.0);
+    vec2 cell = floor(vUv * grid);
+    float tick = floor(t * (2.0 + uAudioMid * a * 5.0));
+    float rowSeed = hash11(cell.y * 17.0 + tick * 3.1 + uSeed);
+    float blockRand = hash12(cell + vec2(tick * 0.7, tick * 1.3));
+    float rowActive = step(0.45, rowSeed);
+    float band = step(0.2, hash11(cell.y * 5.3 + floor(t * 0.4)));
+    float gate = rowActive * band;
+
+    float shift = (rowSeed - 0.5) * (0.2 + uWarp * 0.25 + uKick * a * 0.3) * rowActive;
+    vec2 sampleUv = vec2(clamp(vUv.x + shift, 0.0, 1.0), vUv.y);
+    sampleUv.y += (blockRand - 0.5) * 0.012;
+    // Muestreo pixelado: conserva los bordes duros del datamosh.
+    vec2 texel = 1.0 / uResolution;
+    vec2 snappedUv = (floor(sampleUv / texel) + 0.5) * texel;
+    vec3 prev = texture(uPrev, snappedUv).rgb;
+
+    float chunk = step(0.35, hash11(floor(cell.x * 0.34) + rowSeed * 9.0));
+    float holes = step(0.12, hash11(cell.x * 3.1 + cell.y * 7.7 + tick));
+    float pixel = hash12(floor(vUv * uResolution * 0.35) + tick * 2.3);
+    float blocks = step(0.45, blockRand) * chunk * holes * gate * (0.6 + 0.4 * pixel);
+    float bright = step(0.8, blockRand) * holes * gate * (0.7 + 0.3 * pixel);
+    float streak = step(0.6, hash11(cell.y * 3.7 + tick))
+      * step(0.55, hash11(cell.x * 7.3 + tick * 1.9)) * gate;
+    float scan = smoothstep(0.72, 1.0, 0.5 + 0.5 * sin(vUv.y * uResolution.y * 0.9 + t * 22.0)) * 0.08;
+    float emit = blocks * (0.45 + blockRand * 0.55) + bright * 0.75 + streak * 0.35 + scan;
+
+    vec3 base = fluidColor(fract(uHue + rowSeed * 0.1), uSaturation * 0.8);
+    vec3 color = mix(vec3(1.0), base, 0.4);
+    vec3 emission = color * emit * uGlow;
+    emission *= 0.75 + uKick * a * 1.5 + uAudioHigh * a * 0.6;
+
+    float datamoshDecay = clamp(uDecay - 0.26, 0.4, 0.72);
+    vec3 col = prev * datamoshDecay + emission;
+    col = col / (1.0 + col * 0.9);
+    col = pow(max(col, 0.0), vec3(1.1)) * 1.3;
+    outColor = vec4(min(col, vec3(2.2)), 1.0);
+    return;
+  }
 
   if (uVariant == 1) {
     // Eco: anillos concéntricos amplios.

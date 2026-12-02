@@ -44,7 +44,7 @@ describe('family catalog', () => {
       const implemented = Object.values(family.variants).filter((v) => v.implemented !== false);
       expect(implemented.length).toBeGreaterThan(0);
     }
-    const planned = new Set(['datamosh', 'bioweb']);
+    const planned = new Set(['bioweb']);
     for (const family of listFamilies({ includeClassics: false })) {
       const pending = Object.entries(family.variants)
         .filter(([, v]) => v.implemented === false)

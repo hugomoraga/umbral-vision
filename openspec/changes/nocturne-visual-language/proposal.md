@@ -22,8 +22,10 @@ Para acercarnos hay que agregar una capa de estilo global (duotono Nocturne + po
   - Efecto GPU `lightning` en Fractal Growth: árbol recursivo con ramas
     laterales, jitter coherente y pulso de energía.
   - Blending MAX para que las bifurcaciones no se saturen en blanco.
+- **Fase 4 — Datamosh**
+  - Variante `datamosh` de Temporal Veil: UV cuantizada en bloques, filas
+    desplazadas, feedback pixelado y scanlines.
 - **Roadmap posterior** (especificado, variantes declaradas como `planned` y deshabilitadas):
-  - `datamosh` (Temporal Systems): desplazamiento de bloques sobre feedback.
   - `bioweb` (Organic Structures): red celular/Voronoi con filamentos.
 - **No BREAKING**: escenas y presets sin estilo siguen en `Natural`.
 
@@ -48,6 +50,8 @@ Para acercarnos hay que agregar una capa de estilo global (duotono Nocturne + po
   `src/engine/shaders/lattice.js`: efecto `lineLattice`.
 - `src/engine/effects/Lightning.js`, `src/engine/math/lightningGeometry.js`,
   `src/engine/shaders/lightning.js`: efecto `lightning`.
-- `src/scene/families.js`: variantes `vortex`, `lineLattice` y `lightning`.
+- `src/engine/shaders/temporal.js`: branch `uVariant == 4` para datamosh.
+- `src/scene/families.js`: variantes `vortex`, `lineLattice`, `lightning` y
+  `datamosh`.
 - `src/ui/sceneControls.js` y `src/ui/studio.js`: selector de estilo.
 - Tests y `docs/ENGINE.md`, `CHANGELOG.md`.

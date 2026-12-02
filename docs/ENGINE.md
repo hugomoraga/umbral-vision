@@ -321,15 +321,15 @@ la instancia. Catálogo en `src/scene/families.js`.
 | Fluid Fields | `membrane`, `torus`, `ribbon`, `smoke`, `swarm`, `vortex` |
 | Organic Structures | `knot`, `cell`, `coral`, `biomech` |
 | Mathematical Forms | `mandelbulb`, `knot`, `lattice`, `orb` |
-| Temporal Systems | `veil`, `echo`, `smear`, `tunnel` |
+| Temporal Systems | `veil`, `echo`, `smear`, `tunnel`, `datamosh` |
 | Kinetic Geometry | `tunnel`, `spiral`, `mandala`, `sacred`, `flower`, `lineLattice` |
 | Waves & Fields | `waves`, `glitch`, `dunes`, `interference` |
 | Fractal Growth | `tree`, `glitch`, `coral`, `tendril`, `lightning` |
 | Clásicos | `matrix`, `glitch`, `melt`, `yinYang` |
 
 Todas las variantes declaradas están implementadas y disponibles en el sampler,
-salvo las del roadmap Nocturne (`datamosh`, `bioweb`), que aparecen
-deshabilitadas como “próx.”.
+salvo la del roadmap Nocturne (`bioweb`), que aparece deshabilitada como
+“próx.”.
 En GPU, Fluid cambia la geometría inicial de partículas, Organic cambia el
 mesh, Math y Temporal cambian branches del shader. En p5, la variante viaja en
 `config.variant` y cada efecto ajusta composición, paleta y movimiento.
@@ -381,11 +381,23 @@ El render usa `gl.MAX` en vez de blending aditivo: así las bifurcaciones no se
 suman hasta formar un blob blanco. El Nocturne lo tiñe de lila/blanco y el
 `feedbackCap: 0.1` evita que el arrastre lo convierta en humo.
 
+### Datamosh (Fase 4)
+
+`datamosh` es una variante de Temporal Veil. Sobre el ping-pong de feedback,
+cuantiza la UV en una grilla de bloques, desplaza filas y muestrea el frame
+anterior en píxeles enteros (sin interpolación) para conservar bordes duros.
+Las bandas activas, los bloques y las scanlines se generan con hashes
+deterministas por seed; el audio modula el desplazamiento, el brillo y el
+ruido. El contraste posterior deja el fondo negro y los bloques lila/blanco.
+
+El bloom usa un umbral más alto que las otras variantes temporales para que
+los bloques no se conviertan en manchas.
+
 ### Roadmap Nocturne
 
 - Fase 2 (implementada): `lineLattice` (mandalas/geometría de líneas aditivas).
 - Fase 3 (implementada): `lightning` (ramas recursivas con glow).
-- Fase 4: `datamosh` (bloques desplazados sobre feedback).
+- Fase 4 (implementada): `datamosh` (bloques desplazados sobre feedback).
 - Fase 5: `bioweb` (red celular/Voronoi con filamentos).
 - Fase 6: pack curado Nocturne.
 

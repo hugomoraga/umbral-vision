@@ -27,7 +27,7 @@ export const TEMPORAL_SCHEMA = {
   bloom: { type: 'number', default: 0.7, min: 0.0, max: 3.0, label: 'Bloom', group: 'Apariencia' },
   exposure: { type: 'number', default: 0.95, min: 0.2, max: 3.0, label: 'Exposición', group: 'Apariencia' },
   audio: { type: 'number', default: 1.0, min: 0.0, max: 1.0, label: 'Audio', group: 'Comportamiento' },
-  variant: { type: 'int', default: 0, min: 0, max: 3, label: 'Variante', group: 'Comportamiento' },
+  variant: { type: 'int', default: 0, min: 0, max: 4, label: 'Variante', group: 'Comportamiento' },
   seed: { type: 'int', default: 9, min: 0, max: 2147483647, label: 'Seed', group: 'Comportamiento' }
 };
 
@@ -139,14 +139,15 @@ export class TemporalVeil extends Effect {
 
   getPostParams() {
     const p = this.params;
+    const datamosh = (p.variant | 0) === 4;
     return {
       bloomStrength: p.bloom,
-      bloomThreshold: 0.34,
-      bloomKnee: 0.24,
+      bloomThreshold: datamosh ? 0.72 : 0.34,
+      bloomKnee: datamosh ? 0.18 : 0.24,
       exposure: p.exposure,
-      vignette: 0.62,
-      grain: 0.018,
-      aberration: 0.008,
+      vignette: datamosh ? 0.5 : 0.62,
+      grain: datamosh ? 0.055 : 0.018,
+      aberration: datamosh ? 0.02 : 0.008,
       time: this.time
     };
   }
